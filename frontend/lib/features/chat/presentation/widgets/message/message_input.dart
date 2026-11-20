@@ -16,6 +16,7 @@ import 'package:my_chat_app/features/auth/presentation/providers/auth_provider.d
 import 'package:my_chat_app/features/chat/domain/entities/message.dart';
 import 'package:my_chat_app/features/chat/presentation/providers/message_notifier.dart';
 import 'package:my_chat_app/features/chat/presentation/widgets/message/reply_quote.dart';
+import 'package:my_chat_app/features/chat/presentation/widgets/message/sticker_picker.dart';
 import 'package:image_picker/image_picker.dart';
 
 class MessageInput extends ConsumerStatefulWidget {
@@ -384,9 +385,21 @@ class _MessageInputState extends ConsumerState<MessageInput> {
   void _onSend() {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
+    if (_sendText(text)) _controller.clear();
+  }
 
+  /// Opens the sticker sheet and sends the picked sticker. It goes through
+  /// the same queue as text (see [StickerCatalog] for the wire format), so
+  /// replies, retries and receipts all work unchanged.
+  Future<void> _openStickers() async {
+    final sticker = await showStickerPicker(context);
+    if (sticker == null || !mounted) return;
+    if (_sendText(sticker.token)) RecentStickers.add(sticker);
+  }
+
+  bool _sendText(String text) {
     final user = ref.read(authProvider).user;
-    if (user == null) return;
+    if (user == null) return false;
 
     final message = Message(
       id: DateTime.now().microsecondsSinceEpoch,
@@ -400,8 +413,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
     ref
         .read(messageProvider(widget.chatId).notifier)
         .sendMessageFunction(message);
-
-    _controller.clear();
+    return true;
   }
 
   Widget _buildBlockedBar(BuildContext context) {
@@ -570,6 +582,15 @@ class _MessageInputState extends ConsumerState<MessageInput> {
                                   ),
                                   filled: true,
                                   fillColor: context.cardBg,
+                                  suffixIcon: IconButton(
+                                    tooltip: 'Stickers',
+                                    icon: Icon(
+                                      Icons.emoji_emotions_outlined,
+                                      color: context.textTertiary,
+                                      size: 22.sp,
+                                    ),
+                                    onPressed: _openStickers,
+                                  ),
                                   contentPadding: EdgeInsets.symmetric(
                                     horizontal: 14.w,
                                     vertical: 10.h,

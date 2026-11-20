@@ -1,5 +1,6 @@
 // domain/entities/message.dart
 import 'package:equatable/equatable.dart';
+import 'package:my_chat_app/features/chat/domain/stickers/sticker_catalog.dart';
 
 enum MessageStatus { sent, delivered, read, uploading, error }
 
@@ -71,6 +72,8 @@ class ReplyPreview extends Equatable {
         return '📎 ${originalName ?? 'File'}';
       case MessageType.text:
       case MessageType.unknown:
+        final sticker = StickerCatalog.fromText(text);
+        if (sticker != null) return '${sticker.emoji} Sticker';
         final value = text?.trim() ?? '';
         return value.isEmpty ? 'Message' : value;
     }
@@ -166,9 +169,17 @@ class Message extends Equatable {
   /// database sequence values.
   bool get isPending => id > 1000000000000;
 
+  /// The built-in sticker this message is, if its text is a sticker token.
+  Sticker? get sticker =>
+      fileType == MessageType.text ? StickerCatalog.fromText(text) : null;
+
+  bool get isSticker => sticker != null;
+
   /// One line for the chat list, Telegram-style: media is named ("Photo",
   /// "Video", "Voice message", the file's name) and a caption follows it.
   String get preview {
+    final s = sticker;
+    if (s != null) return '${s.emoji} Sticker';
     final caption = text?.trim() ?? '';
     final String label;
     switch (fileType) {

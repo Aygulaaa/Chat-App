@@ -128,8 +128,11 @@ class _ContextMenuPageState extends State<_ContextMenuPage> {
   @override
   Widget build(BuildContext context) {
     final isImage = widget.message.fileType == MessageType.image;
-    final hasText =
-        widget.message.text != null && widget.message.text!.isNotEmpty;
+    final sticker = widget.message.sticker;
+    // A sticker's text is only its token — nothing worth copying.
+    final hasText = sticker == null &&
+        widget.message.text != null &&
+        widget.message.text!.isNotEmpty;
 
     final bubbleRadius = BorderRadius.only(
       topLeft: Radius.circular(16.r),
@@ -188,7 +191,9 @@ class _ContextMenuPageState extends State<_ContextMenuPage> {
                         constraints: BoxConstraints(
                           maxWidth: MediaQuery.of(context).size.width * 0.76,
                         ),
-                        child: Container(
+                        child: sticker != null
+                            ? Image.asset(sticker.asset, width: 150.r, height: 150.r)
+                            : Container(
                           padding: isImage
                               ? EdgeInsets.zero
                               : EdgeInsets.symmetric(

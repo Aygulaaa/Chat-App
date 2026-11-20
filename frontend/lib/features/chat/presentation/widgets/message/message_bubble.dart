@@ -212,6 +212,8 @@ class _BubbleBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    if (message.isSticker) return _buildSticker(context, colors);
+
     final isMedia =
         message.fileType == MessageType.image ||
         message.fileType == MessageType.video;
@@ -280,6 +282,70 @@ class _BubbleBody extends StatelessWidget {
                 children: [quote, body],
               ),
             ),
+    );
+  }
+
+  /// A sticker is drawn on its own, Telegram-style: no bubble fill or border,
+  /// the time in the same dark pill photos use, reactions underneath.
+  Widget _buildSticker(BuildContext context, AppColorScheme colors) {
+    final sticker = message.sticker!;
+    final reply = message.replyTo;
+    final size = 150.r;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment:
+          isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      children: [
+        if (reply != null)
+          Container(
+            constraints: BoxConstraints(maxWidth: 220.w),
+            margin: EdgeInsets.only(bottom: 4.h),
+            padding: EdgeInsets.all(4.r),
+            decoration: BoxDecoration(
+              color: colors.card,
+              borderRadius: BorderRadius.circular(12.r),
+              border: Border.all(color: colors.glassBorder, width: 0.5),
+            ),
+            child: ReplyQuote(
+              reply: reply,
+              authorLabel: reply.senderId == currentUserId
+                  ? 'You'
+                  : (reply.senderName ?? 'Message'),
+              onTap: onQuoteTap == null ? null : () => onQuoteTap!(reply.id),
+            ),
+          ),
+        // The pill sits just under the sticker's corner rather than on it —
+        // many stickers carry a caption along their bottom edge.
+        SizedBox(
+          width: size,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Semantics(
+                label: '${sticker.emoji} sticker',
+                image: true,
+                child: Image.asset(sticker.asset, width: size, height: size),
+              ),
+              if (time != null)
+                Padding(
+                  padding: EdgeInsets.only(top: 2.h),
+                  child: _ImageTimeOverlay(
+                    time: time!,
+                    isMe: isMe,
+                    message: message,
+                    colors: colors,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (message.reactions.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: 2.h),
+            child: _reactions(onMedia: false),
+          ),
+      ],
     );
   }
 

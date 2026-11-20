@@ -76,6 +76,8 @@ export async function sendChatPushNotification(payload: SendChatPushPayload): Pr
   }
 }
 
+const STICKER_TOKEN = /^\[sticker:[a-z0-9_]+\/[a-z0-9_]+\]$/;
+
 /**
  * Send FCM push notifications to all chat members who are NOT actively
  * viewing this chat right now. Works for both socket and REST send flows.
@@ -114,8 +116,11 @@ export async function sendPushToMembers(
     [chatId, senderId]
   );
 
+  // Built-in stickers travel as a text token ("[sticker:pack/id]") — show
+  // a friendly label on the lock screen instead of the raw token.
+  const label = STICKER_TOKEN.test(body.trim()) ? 'Sticker' : body;
   // Lock-screen previews shouldn't carry a whole essay
-  const preview = body.length > 140 ? `${body.slice(0, 137)}…` : body;
+  const preview = label.length > 140 ? `${label.slice(0, 137)}…` : label;
 
   for (const member of membersResult.rows) {
     const memberId = Number(member.user_id);

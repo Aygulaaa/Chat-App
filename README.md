@@ -22,6 +22,32 @@
 
 ---
 
+## 👀 At a glance
+
+> A full-stack messenger I designed and built end to end: the **Flutter mobile app**, the **Node.js + Socket.io server**, the **PostgreSQL schema** and the **release pipeline**.
+
+| | |
+| --- | --- |
+| 📱 **Platforms** | Android (APK in [Releases](https://github.com/Aygulaaa/Chat-App/releases/latest)), iOS |
+| 🧱 **Architecture** | Clean Architecture (data → domain → presentation), feature-first folders, Riverpod |
+| ⚡ **Real-time** | Socket.io for messages, typing, presence, receipts and reactions |
+| 🧪 **Quality** | 13 unit & widget test suites, screenshot tests running the real UI |
+| 📏 **Size** | ~23k lines of Dart · ~4.5k lines of TypeScript |
+
+### How it fits together
+
+```mermaid
+flowchart LR
+    A["📱 Flutter app<br/>Riverpod · Hive cache"] -- "REST (HTTPS)" --> B["🟢 Node.js + Express"]
+    A <-- "WebSocket (Socket.io)" --> B
+    B --> C[("🐘 PostgreSQL<br/>Supabase")]
+    B --> D["☁️ Cloudinary<br/>photos · video · voice"]
+    B --> E["🔔 Firebase FCM<br/>push notifications"]
+    E -.-> A
+```
+
+---
+
 ## 🎉 New in v1.1 — Stickers!
 
 Say it without typing. Tap the 🙂 in the message bar and pick from **26 free stickers in three hand-drawn packs**. They're bundled with the app, so they appear instantly, even on a slow connection.
@@ -229,5 +255,7 @@ flutter drive --driver=test_driver/screenshots.dart \
 Built with Flutter, Node.js, Express, Socket.io, PostgreSQL/Supabase, Cloudinary, Firebase and Riverpod.
 
 **If Teleflow made you smile, leave a ⭐. It really helps!**
+
+Made with 💜 by **[Aygul](https://github.com/Aygulaaa)**
 
 </div>

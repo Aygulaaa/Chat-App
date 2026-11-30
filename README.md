@@ -12,7 +12,57 @@ A real-time chat app for Android and iOS, built with Flutter and Node.js.
 
 </div>
 
+<<<<<<< HEAD
 ## Screenshots
+=======
+---
+
+## 👀 At a glance
+
+> A full-stack messenger I designed and built end to end: the **Flutter mobile app**, the **Node.js + Socket.io server**, the **PostgreSQL schema** and the **release pipeline**.
+
+| | |
+| --- | --- |
+| 📱 **Platforms** | Android (APK in [Releases](https://github.com/Aygulaaa/Chat-App/releases/latest)), iOS |
+| 🧱 **Architecture** | Clean Architecture (data → domain → presentation), feature-first folders, Riverpod |
+| ⚡ **Real-time** | Socket.io for messages, typing, presence, receipts and reactions |
+| 🧪 **Quality** | 13 unit & widget test suites, screenshot tests running the real UI |
+| 📏 **Size** | ~23k lines of Dart · ~4.5k lines of TypeScript |
+
+### How it fits together
+
+```mermaid
+flowchart LR
+    A["📱 Flutter app<br/>Riverpod · Hive cache"] -- "REST (HTTPS)" --> B["🟢 Node.js + Express"]
+    A <-- "WebSocket (Socket.io)" --> B
+    B --> C[("🐘 PostgreSQL<br/>Supabase")]
+    B --> D["☁️ Cloudinary<br/>photos · video · voice"]
+    B --> E["🔔 Firebase FCM<br/>push notifications"]
+    E -.-> A
+```
+
+---
+
+## 🎉 New in v1.1 — Stickers!
+
+Say it without typing. Tap the 🙂 in the message bar and pick from **26 free stickers in three hand-drawn packs**. They're bundled with the app, so they appear instantly, even on a slow connection.
+
+<div align="center">
+<img src="docs/stickers/showcase.png" alt="The three free sticker packs: Mochi & Bao, Pip the Penguin, Blobs" width="100%">
+</div>
+
+| Pack | Vibe |
+| --- | --- |
+| 🐰🐻 **Mochi & Bao** | A soft bunny and a chubby bear for hugs, giggles, naps and "good night" |
+| 🐧 **Pip the Penguin** | Bold, die-cut, Telegram-style stickers with big expressions |
+| 😎 **Blobs** | Glossy emoji faces for when a regular emoji just isn't loud enough |
+
+Stickers work like any other message: reply to them, react to them and see read receipts. Your **recently used** stickers stay one tap away.
+
+---
+
+## 📱 Screenshots
+>>>>>>> cd7b78c04169d488fe550f4222baf307021b400a
 
 <div align="center">
 
@@ -178,3 +228,15 @@ flutter drive --driver=test_driver/screenshots.dart \
   --target=integration_test/screenshots_test.dart -d <simulator-id>
 # saved to build/screenshots/
 ```
+
+---
+
+<div align="center">
+
+Built with Flutter, Node.js, Express, Socket.io, PostgreSQL/Supabase, Cloudinary, Firebase and Riverpod.
+
+**If Teleflow made you smile, leave a ⭐. It really helps!**
+
+Made with 💜 by **[Aygul](https://github.com/Aygulaaa)**
+
+</div>

@@ -1,11 +1,10 @@
-// Captures the README screenshots from the real app, fed with demo data.
+// Takes the README screenshots using fake data (see demo/demo_backend.dart).
 //
 //   cd frontend
 //   flutter drive --driver=test_driver/screenshots.dart \
 //     --target=integration_test/screenshots_test.dart -d <simulator id>
 //
-// PNGs land in frontend/build/screenshots/. No real backend is contacted —
-// see integration_test/demo/demo_backend.dart.
+// Output: build/screenshots/
 
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -30,7 +29,7 @@ import 'demo/demo_backend.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  /// Lets real time pass (network images, animations) while pumping frames.
+  // wait in real time so images and animations finish
   Future<void> idle(WidgetTester tester, [int ms = 1600]) async {
     for (var i = 0; i < ms ~/ 100; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
@@ -78,21 +77,20 @@ void main() {
     await idle(tester, 3000);
     final router = container.read(routerProvider);
 
-    // 1 · chat list
+    // 1. chat list
     await binding.takeScreenshot('01_chats');
 
-    // 2 · a conversation with stickers, a photo, a reply and reactions
-    // `extra` is the header title, as the chat list passes it.
+    // 2. conversation (extra = header title)
     router.push('/chat/conversation/$miaChat', extra: 'mia');
     await idle(tester, 3000);
     await binding.takeScreenshot('02_conversation');
 
-    // 3 · the sticker picker
+    // 3. the sticker picker
     await tester.tap(find.byTooltip('Stickers'));
     await idle(tester, 1500);
     await binding.takeScreenshot('03_sticker_picker');
 
-    // Switch to the penguin pack for a second look
+    // 4. penguin pack
     await tester.tap(
       find.descendant(
         of: find.byType(StickerPicker),
@@ -104,26 +102,26 @@ void main() {
     Navigator.of(tester.element(find.byType(StickerPicker))).pop();
     await idle(tester, 800);
 
-    // 5 · group chat
+    // 5. group chat
     router.pop();
     await idle(tester, 600);
     router.push('/chat/conversation/$groupChat');
     await idle(tester, 3000);
     await binding.takeScreenshot('05_group');
 
-    // 6 · profile
+    // 6. profile
     router.pop();
     await idle(tester, 600);
     router.go('/profile');
     await idle(tester, 2500);
     await binding.takeScreenshot('06_profile');
 
-    // 7 · appearance / themes
+    // 7. themes
     router.push('/settings/appearance');
     await idle(tester, 2000);
     await binding.takeScreenshot('07_appearance');
 
-    // 8 · the same conversation in the light theme
+    // 8. light theme
     api.theme = 'light';
     container.invalidate(settingsProvider);
     router.go('/home');

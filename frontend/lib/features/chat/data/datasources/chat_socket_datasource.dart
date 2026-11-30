@@ -11,7 +11,7 @@ abstract class ChatSocketDatasource {
   int? get activeChatId;
 
   /// Whether the app is in the foreground. A backgrounded app keeps its
-  /// socket, so the server must be told — otherwise the chat still counts as
+  /// socket, so the server must be told - otherwise the chat still counts as
   /// "open" and no notification is sent for it.
   void setAppForeground(bool foreground);
   bool get appInForeground;

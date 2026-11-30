@@ -7,7 +7,7 @@ import 'package:my_chat_app/core/theme/theme_ext.dart';
 /// Action sheet for changing the profile photo.
 ///
 /// iOS grouping: one frosted card holding the actions, Cancel on its own card
-/// below it. Deliberately flat — the rows *are* the interface, so there are no
+/// below it. Deliberately flat - the rows *are* the interface, so there are no
 /// gradient tiles, no coloured glows and no chevrons competing with them.
 /// Every colour comes from the theme, so it follows the chosen palette instead
 /// of being hardcoded to the dark one.

@@ -39,7 +39,7 @@ extension ThemeExt on BuildContext {
   ShapeBorder get glassBarShape =>
       Border(bottom: BorderSide(color: glassEdge, width: 0.5));
 
-  /// Hairline around a glass surface — just enough to catch the light.
+  /// Hairline around a glass surface - just enough to catch the light.
   Color get glassEdge => glassBorder.withValues(alpha: glassBorder.a * 0.5);
   Color get glassBorder => colors.glassBorder;
   Color get border => colors.border;

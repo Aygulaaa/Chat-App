@@ -132,7 +132,7 @@ void main() {
     expect(find.text('2 members'), findsOneWidget);
     expect(find.text('You'), findsOneWidget);
     expect(find.text('owner'), findsOneWidget);
-    // No permanent bottom sheet any more — it is one scrolling page
+    // No permanent bottom sheet any more - it is one scrolling page
     expect(find.byType(DraggableScrollableSheet), findsNothing);
 
     await tester.tap(find.byTooltip('Remove from group'));

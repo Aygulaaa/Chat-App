@@ -19,7 +19,7 @@ import 'package:my_chat_app/features/contacts/domain/usecases/search_users.dart'
 
 part 'contacts_provider.g.dart';
 
-// ─── Infrastructure providers ─────────────────────────────────────────────────
+// Infrastructure providers
 
 @Riverpod(keepAlive: true)
 ContactsRemoteDatasource contactsDatasource(Ref ref) {
@@ -31,7 +31,7 @@ ContactsRepository contactsRepository(Ref ref) {
   return ContactsRepositoryImpl(ref.watch(contactsDatasourceProvider));
 }
 
-// ─── Contacts list ────────────────────────────────────────────────────────────
+// Contacts list
 
 @Riverpod(keepAlive: true)
 class ContactsNotifier extends _$ContactsNotifier {
@@ -130,7 +130,7 @@ class ContactsNotifier extends _$ContactsNotifier {
   }
 }
 
-// ─── Blocked contacts ─────────────────────────────────────────────────────────
+// Blocked contacts
 
 @Riverpod(keepAlive: true)
 class BlockedContactsNotifier extends _$BlockedContactsNotifier {

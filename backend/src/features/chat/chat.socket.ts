@@ -51,7 +51,7 @@ function isHiddenFor(userId: number): boolean {
 
 /**
  * Filter list of users currently online for a given viewer, respecting blocked list.
- * hideLastSeen only hides the TIMESTAMP — online presence is always visible.
+ * hideLastSeen only hides the TIMESTAMP - online presence is always visible.
  */
 function getVisibleOnlineUsers(viewerId: number, blockedIds: Set<number>): number[] {
   const filtered: number[] = [];
@@ -162,18 +162,18 @@ export const chatSocket = (io: Server) => {
         if (!socket.user || typeof payload?.hideLastSeen !== "boolean") return;
         userSettingsCache.set(socket.user.id, payload.hideLastSeen);
         // Note: the actual persistence (DB write) should already have happened
-        // via the REST settings endpoint before the client emits this — this
+        // via the REST settings endpoint before the client emits this - this
         // handler only keeps the in-memory presence cache in sync so it doesn't
         // go stale for the rest of the session.
       });
   
       // Every payload below comes straight from the client: it may be null,
-      // a string, or have any shape. Never destructure it in the signature —
+      // a string, or have any shape. Never destructure it in the signature -
       // a `null` payload would throw before our try/catch even starts.
-      // Joining is only about receiving a chat's events. It must NOT mark the
-      // chat as the one on screen: the client re-joins EVERY chat it has open
+      // Joining is only about receiving a chat's events. It must not mark the
+      // chat as the one on screen: the client re-joins every chat it has open
       // after a reconnect, which used to leave activeChatId pointing at
-      // whichever chat happened to be last — and silenced that chat's pushes.
+      // whichever chat happened to be last - and silenced that chat's pushes.
       socket.on("join_chat", async (payload: { chatId?: unknown } | null) => {
         try {
           const chatId = parseId(payload?.chatId);
@@ -212,7 +212,7 @@ export const chatSocket = (io: Server) => {
       });
 
       // Backgrounded apps keep their socket alive for a while. While that
-      // lasts the open chat is NOT on screen, so pushes must still be sent.
+      // lasts the open chat is not on screen, so pushes must still be sent.
       socket.on("app_state", (payload: { foreground?: unknown } | null) => {
         socket.data.foreground = payload?.foreground !== false;
       });
@@ -276,7 +276,7 @@ export const chatSocket = (io: Server) => {
         try {
           const msgId = parseId(payload?.messageId);
           if (!msgId || !socket.user) return;
-          // Records THIS user's receipt. The sender is only told once every
+          // Records this user's receipt. The sender is only told once every
           // recipient has the message (in a 1-to-1 chat: immediately).
           receipts.emitDelivered(
             io,
@@ -293,7 +293,7 @@ export const chatSocket = (io: Server) => {
           if (!socket.user || !chatId) return;
           const readerId = socket.user.id;
 
-          // Always recorded — it is what clears the READER's own unread badge.
+          // Always recorded - it is what clears the READER's own unread badge.
           // Whether anybody else is told is decided per person inside
           // receipts (hidden receipts, reciprocity, blocks).
           const outcome = await receipts.recordRead(readerId, chatId);
@@ -368,7 +368,7 @@ export const chatSocket = (io: Server) => {
       });
 
       // --- ASYNC SETUP ---
-      // Runs AFTER every handler above is attached. Socket.IO does not buffer
+      // Runs after every handler above is attached. Socket.IO does not buffer
       // events for handlers registered later, so awaiting the DB first would
       // drop whatever the client emits right after connecting (join_chat on
       // reconnect) and miss a fast disconnect (leaving the user "online").
@@ -384,7 +384,7 @@ export const chatSocket = (io: Server) => {
       const blockedIds = await getBlockedUserIds(userId);
 
       // --- BROADCAST ONLINE PRESENCE TO ALL NON-BLOCKED USERS ---
-      // Online status is ALWAYS visible regardless of hideLastSeen.
+      // Online status is always visible regardless of hideLastSeen.
       // hideLastSeen only affects the last seen timestamp shown when offline.
       for (const [onlineId] of onlineUsers.entries()) {
         if (onlineId === userId || blockedIds.has(onlineId)) continue;

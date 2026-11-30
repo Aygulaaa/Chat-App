@@ -313,7 +313,7 @@ class MessageContent extends StatelessWidget {
             Text(
               formattedTime,
               style: TextStyle(
-                // Always white — the pill is black in both themes
+                // Always white - the pill is black in both themes
                 color: Colors.white.withValues(alpha: 0.92),
                 fontSize: 11,
                 fontWeight: FontWeight.w400,

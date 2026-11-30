@@ -28,7 +28,7 @@ process.on('unhandledRejection', (reason) => {
   console.error('Unhandled promise rejection:', reason);
 });
 process.on('uncaughtException', (err) => {
-  // State may be corrupt after this — log and let Render restart the process.
+  // State may be corrupt after this - log and let Render restart the process.
   console.error('Uncaught exception:', err);
   process.exit(1);
 });
@@ -61,7 +61,7 @@ const credentialLimiter = rateLimit({
   message: { error: 'Too many attempts, please try again in 15 minutes' },
 });
 
-// Everything else under /api/auth (sessions list, /me, logout…)
+// Everything else under /api/auth (sessions list, /me, logout...)
 const authLimiter = rateLimit({
   windowMs: 30 * 60 * 1000,
   max: 300,
@@ -135,7 +135,7 @@ app.get("/", (_, res) => {
   res.send("Chat server is running 🚀");
 });
 
-// Unknown routes → JSON (the mobile client rejects non-JSON responses)
+// Unknown routes -> JSON (the mobile client rejects non-JSON responses)
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: 'Not found' });
 });
@@ -163,7 +163,7 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`Server running on ${PORT}`));
 
-// Render sends SIGTERM on every deploy — finish in-flight work, then exit.
+// Render sends SIGTERM on every deploy - finish in-flight work, then exit.
 const shutdown = (signal: string) => {
   console.log(`${signal} received, shutting down gracefully`);
   io.close();

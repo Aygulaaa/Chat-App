@@ -5,7 +5,7 @@ import 'package:my_chat_app/core/theme/theme_ext.dart';
 import 'package:my_chat_app/core/widgets/glass_backdrop.dart';
 import 'package:my_chat_app/features/profile/presentation/widgets/profile_photo_header.dart';
 
-/// The page every profile is built on — mine, someone else's, a group's.
+/// The page every profile is built on - mine, someone else's, a group's.
 ///
 /// A photo takes a little over half the screen and collapses into a pinned bar
 /// as the page scrolls; [children] (glass sections) scroll beneath it, and the
@@ -22,7 +22,7 @@ class ProfilePageScaffold extends StatelessWidget {
   final VoidCallback? onChangePhoto;
   final bool uploadingPhoto;
 
-  /// Lets the full-screen view save the photo — only for your own.
+  /// Lets the full-screen view save the photo - only for your own.
   final bool allowPhotoDownload;
 
   /// Enables pull-to-refresh.

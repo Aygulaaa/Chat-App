@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:my_chat_app/core/theme/theme_ext.dart';
 
-/// An inset, rounded group of rows — the basic building block of every
+/// An inset, rounded group of rows - the basic building block of every
 /// settings page. Optional small-caps [title] above and explanatory [footer]
 /// below, like the grouped lists in Telegram / iOS Settings.
 class SettingsSection extends StatelessWidget {
   final String? title;
   final String? footer;
 
-  /// Renders the footer in red — for a validation message about this group.
+  /// Renders the footer in red - for a validation message about this group.
   final bool footerIsError;
   final List<Widget> children;
 

@@ -39,9 +39,9 @@ class ChatList extends ConsumerWidget {
 
     showModalBottomSheet(
       context: context,
-      // Root navigator → the sheet is above the shell (and its nav bar)…
+      // Root navigator -> the sheet is above the shell (and its nav bar)...
       useRootNavigator: true,
-      // …and an OPAQUE surface. The old background was a 12%-white "glass"
+      // ...and an opaque surface. The old background was a 12%-white "glass"
       // color, so the nav bar underneath simply showed through the sheet.
       backgroundColor: context.modalBg,
       showDragHandle: true,
@@ -126,7 +126,7 @@ class ChatList extends ConsumerWidget {
   }
 
   /// Deleting is permanent and affects other people, so say exactly what will
-  /// happen — the wording differs for a private chat, your own group, and a
+  /// happen - the wording differs for a private chat, your own group, and a
   /// group you are only a member of.
   Future<void> _confirmDelete(
     BuildContext context,

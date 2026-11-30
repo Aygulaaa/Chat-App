@@ -1,10 +1,5 @@
-// In-memory stand-ins for the backend, used only by the screenshot test.
-//
-// Nothing here talks to the real server: the API client answers from canned
-// JSON (same shapes the Node backend returns), the socket stays silent, and
-// avatars / the photo are painted with dart:ui and served from a loopback
-// HttpServer inside the app, so CachedNetworkImage and Image.network work
-// exactly as they do in production.
+// Fake backend for integration_test/screenshots_test.dart.
+// Canned JSON + images drawn locally and served on localhost, no real server.
 
 import 'dart:async';
 import 'dart:io';
@@ -17,12 +12,12 @@ import 'package:my_chat_app/core/network/fcm_service.dart';
 import 'package:my_chat_app/core/storage/secure_storage.dart';
 import 'package:my_chat_app/features/chat/data/datasources/chat_socket_datasource.dart';
 
-// ─── people ──────────────────────────────────────────────────────────────────
+// people
 
 const meId = 1, miaId = 2, leoId = 3, noahId = 4, sofiaId = 5;
 const miaChat = 11, groupChat = 12, leoChat = 13, sofiaChat = 14;
 
-/// id → (username, bio, avatar sticker, gradient)
+/// id -> (username, bio, avatar sticker, gradient)
 const _people = <int, (String, String, String, int, int)>{
   meId: ('teleflow', 'Trying out the new sticker packs ✨', 'blobs/cool', 0xFFCFE3FF, 0xFF9CC3FF),
   miaId: ('mia', 'Sunsets & stickers 🌅', 'mochi/thanks', 0xFFFFE1EA, 0xFFFFB8CB),
@@ -61,13 +56,13 @@ class DemoBackend {
 
   Future<void> close() => _server.close(force: true);
 
-  // ─── JSON the fake API serves ──────────────────────────────────────────────
+  // JSON the fake API serves
 
   final _now = DateTime.now();
   String _ago(int minutes) =>
       _now.subtract(Duration(minutes: minutes)).toUtc().toIso8601String();
 
-  /// Presence comes from the socket (see [DemoSocket]), not from this JSON.
+  /// no status field, online state comes from DemoSocket
   Map<String, dynamic> user(int id, {bool online = false}) {
     final p = _people[id]!;
     return {
@@ -115,7 +110,7 @@ class DemoBackend {
       _msg(miaChat, meId, "Wow. We're going together next time!", ago: 20,
           replyTo: {'id': photo['id'], 'senderId': miaId, 'senderName': 'mia', 'type': 'image'},
           reactions: [{'userId': miaId, 'emoji': '🔥'}]),
-      _msg(miaChat, miaId, 'Also — Teleflow has stickers now 👀', ago: 6),
+      _msg(miaChat, miaId, 'btw teleflow has stickers now 👀', ago: 6),
       _msg(miaChat, miaId, '[sticker:mochi/hi]', ago: 5),
       _msg(miaChat, meId, '[sticker:pip/love]', ago: 4),
       _msg(miaChat, meId, "Okay that's adorable 😭", ago: 3),
@@ -126,7 +121,7 @@ class DemoBackend {
       _msg(groupChat, leoId, 'Snacks. Obviously.', ago: 58),
       _msg(groupChat, noahId, "I'll bring the coffee ☕", ago: 55),
       _msg(groupChat, noahId, '[sticker:pip/coffee]', ago: 54),
-      _msg(groupChat, miaId, "Saturday 9am at the station — don't be late!", ago: 40),
+      _msg(groupChat, miaId, "Saturday 9am at the station, don't be late!", ago: 40),
       _msg(groupChat, leoId, '[sticker:blobs/cool]', ago: 38),
       _msg(groupChat, meId, '[sticker:mochi/yay]', ago: 30),
       _msg(groupChat, noahId, "Can't wait 🙌", ago: 6, read: false),
@@ -182,7 +177,7 @@ class DemoBackend {
       .map((id) => {...user(id), 'status': 'active', 'isContact': true, 'isBlocked': false})
       .toList();
 
-  // ─── images ────────────────────────────────────────────────────────────────
+  // images
 
   static Future<Uint8List> _avatar(String sticker, int c1, int c2) async {
     const size = 768.0;
@@ -206,7 +201,7 @@ class DemoBackend {
     return _png(rec, size.toInt(), size.toInt());
   }
 
-  /// An original illustrated sunset over mountains and a lake.
+  /// sunset photo for the demo chat
   static Future<Uint8List> _sunset() async {
     const w = 900.0, h = 675.0;
     final rec = ui.PictureRecorder();
@@ -260,14 +255,14 @@ class DemoBackend {
   }
 }
 
-// ─── fakes wired in through Riverpod overrides ───────────────────────────────
+// provider overrides
 
 class DemoApiClient extends ApiClient {
   DemoApiClient(this.demo);
 
   final DemoBackend demo;
 
-  /// 'dark' or 'light' — what GET /settings reports.
+  /// theme returned by GET /settings
   String theme = 'dark';
 
   static final _messages = RegExp(r'/api/chats/(\d+)/messages');
@@ -276,8 +271,7 @@ class DemoApiClient extends ApiClient {
 
   @override
   Future<dynamic> get(String path) async {
-    // Real responses never arrive in the same microtask; some notifiers (e.g.
-    // contacts: cache first, then server) rely on that ordering.
+    // fake latency, ContactsNotifier breaks if the response is instant
     await Future<void>.delayed(const Duration(milliseconds: 150));
     final p = path.split('?').first;
     if (p.endsWith('/api/auth/me') || p.endsWith('/api/users/me')) return demo.user(meId, online: true);
@@ -290,7 +284,7 @@ class DemoApiClient extends ApiClient {
     if (p.endsWith('/api/auth/sessions')) return {'sessions': <dynamic>[]};
     final m = _messages.firstMatch(p);
     if (m != null) {
-      // One page is the whole demo history — later pages are empty.
+      // only one page of history
       if (path.contains('before=')) return <dynamic>[];
       return demo.messages[int.parse(m.group(1)!)] ?? <dynamic>[];
     }
@@ -383,7 +377,7 @@ class DemoStorage extends SecureStorageService {
   Future<void> clearAll() async {}
 }
 
-/// Push is irrelevant for screenshots (and would raise iOS permission alerts).
+/// no push notifications in screenshot runs
 class DemoFcm implements FcmService {
   @override
   Future<void> initialize({required Function(Map<String, dynamic> data) onNotificationTap}) async {}

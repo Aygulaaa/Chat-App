@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:my_chat_app/core/theme/app_colors.dart';
 import 'package:my_chat_app/core/theme/palette_rebuilder.dart';
 
-/// Reads the palette statically and has no Theme dependency — the kind of
+/// Reads the palette statically and has no Theme dependency - the kind of
 /// widget that used to keep the previous palette's color after a switch.
 class _StaticSwatch extends StatelessWidget {
   const _StaticSwatch();

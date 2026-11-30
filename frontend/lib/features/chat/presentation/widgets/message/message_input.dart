@@ -23,7 +23,7 @@ class MessageInput extends ConsumerStatefulWidget {
   final int chatId;
   final bool isBlocked;
 
-  /// The message being replied to — renders the "Replying to…" bar.
+  /// The message being replied to - renders the "Replying to..." bar.
   final Message? replyingTo;
   final String replyAuthorLabel;
   final VoidCallback? onCancelReply;
@@ -42,7 +42,7 @@ class MessageInput extends ConsumerStatefulWidget {
 }
 
 class _MessageInputState extends ConsumerState<MessageInput> {
-  // Matches the server's multer limit — fail instantly instead of after
+  // Matches the server's multer limit - fail instantly instead of after
   // uploading 50MB over mobile data.
   static const int _maxFileBytes = 50 * 1024 * 1024;
 
@@ -67,7 +67,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
     try {
       final recorder = FlutterSoundRecorder();
       await recorder.openRecorder();
-      // The screen may have been closed while the recorder was opening —
+      // The screen may have been closed while the recorder was opening -
       // calling setState then throws.
       if (!mounted) {
         await recorder.closeRecorder();
@@ -150,7 +150,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
     await _enqueue(photo.readAsBytes, photo.name, path: photo.path);
   });
 
-  /// Several photos / videos at once — they queue up and upload in order.
+  /// Several photos / videos at once - they queue up and upload in order.
   Future<void> _pickMedia() => _guard(() async {
     final picked = await ImagePicker().pickMultipleMedia(limit: 20);
     for (final file in picked) {
@@ -388,9 +388,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
     if (_sendText(text)) _controller.clear();
   }
 
-  /// Opens the sticker sheet and sends the picked sticker. It goes through
-  /// the same queue as text (see [StickerCatalog] for the wire format), so
-  /// replies, retries and receipts all work unchanged.
+  /// sends the sticker as a text message, same as normal text
   Future<void> _openStickers() async {
     final sticker = await showStickerPicker(context);
     if (sticker == null || !mounted) return;
@@ -516,7 +514,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
                           onPressed: _deleteRecording,
                         )
                       else
-                        // One attach button → sheet (gallery multi-select,
+                        // One attach button -> sheet (gallery multi-select,
                         // camera, files). No spinner here any more: upload
                         // progress lives on each message bubble.
                         Padding(
@@ -549,7 +547,7 @@ class _MessageInputState extends ConsumerState<MessageInput> {
                             : TextField(
                                 controller: _controller,
                                 focusNode: _focusNode,
-                                // Grows with the text up to 5 lines, then scrolls —
+                                // Grows with the text up to 5 lines, then scrolls -
                                 // it was a single line that scrolled sideways.
                                 minLines: 1,
                                 maxLines: 5,

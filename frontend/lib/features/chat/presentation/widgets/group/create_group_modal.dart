@@ -108,7 +108,7 @@ class _CreateGroupModalState extends ConsumerState<CreateGroupModal> {
     } catch (e) {
       if (!mounted) return;
       HapticFeedback.heavyImpact();
-      // Shown INSIDE the sheet — a SnackBar would appear on the page hidden
+      // Shown inside the sheet - a SnackBar would appear on the page hidden
       // behind it.
       setState(() {
         _creating = false;

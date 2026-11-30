@@ -31,7 +31,7 @@ class LocalAuthNotifier extends Notifier<LocalAuthState> {
   static const _passwordKey = 'local_password';
 
   // The app-lock password used to be written to disk as PLAINTEXT. It is now
-  // stored as  v1$<salt>$<hash>  — a salted, iterated SHA-256 — so reading the
+  // stored as  v1$<salt>$<hash> - a salted, iterated SHA-256 - so reading the
   // app's files no longer reveals a password people tend to reuse elsewhere.
   static const _hashPrefix = r'v1$';
   static const _iterations = 20000;
@@ -107,7 +107,7 @@ class LocalAuthNotifier extends Notifier<LocalAuthState> {
     return false;
   }
 
-  /// Checks a passcode WITHOUT changing the lock state — used before letting
+  /// Checks a passcode without changing the lock state - used before letting
   /// someone change or turn off the lock from Settings.
   bool verifyLocalPassword(String password) {
     final saved = Hive.box<String>(_boxName).get(_passwordKey);

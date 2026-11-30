@@ -6,8 +6,8 @@ import 'package:my_chat_app/features/chat/domain/entities/message.dart';
 
 /// The quoted message: an accent bar, who wrote it, and a one-line preview.
 ///
-/// Used in two places — at the top of a reply bubble, and (with [onClose]) as
-/// the "Replying to…" bar above the message input.
+/// Used in two places - at the top of a reply bubble, and (with [onClose]) as
+/// the "Replying to..." bar above the message input.
 class ReplyQuote extends StatelessWidget {
   final ReplyPreview reply;
 
@@ -47,7 +47,7 @@ class ReplyQuote extends StatelessWidget {
     }
   }
 
-  /// [ReplyPreview.summary] without the emoji prefix — we draw a real icon.
+  /// [ReplyPreview.summary] without the emoji prefix - we draw a real icon.
   String get _previewText {
     switch (reply.fileType) {
       case MessageType.image:

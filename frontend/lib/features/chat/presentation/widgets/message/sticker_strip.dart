@@ -8,7 +8,7 @@ class StickerStrip extends StatelessWidget {
   final bool isMe;
   final void Function(String emoji) onTap;
 
-  /// The emoji already on the message from me — drawn with a filled circle
+  /// The emoji already on the message from me - drawn with a filled circle
   /// behind it, so tapping it again clearly means "take it off".
   final String? selected;
 

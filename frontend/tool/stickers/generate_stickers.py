@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Generates Teleflow's built-in sticker packs.
+"""Sticker generator.
 
-Every sticker is drawn here as plain SVG (original artwork, no third-party
-assets) and rendered to a 512x512 transparent PNG with `rsvg-convert`
-(`brew install librsvg`).
+Draws the stickers as SVG and converts them to 512x512 PNGs with rsvg-convert
+(brew install librsvg). Run from frontend/:
 
-    python3 tool/stickers/generate_stickers.py      # run from frontend/
+    python3 tool/stickers/generate_stickers.py
 
-Output: assets/stickers/<pack>/<id>.png
-The pack/id list must match lib/features/chat/domain/stickers/sticker_catalog.dart.
+Writes assets/stickers/<pack>/<id>.png. Keep names in sync with sticker_catalog.dart.
 """
 
 import math
@@ -31,10 +29,10 @@ TEAR = "#7cc8ff"
 FONT = "'Arial Rounded MT Bold', 'Nunito', 'Arial Black', sans-serif"
 
 
-# ───────────────────────── shared drawing helpers ─────────────────────────
+# --- helpers ---
 
 def svg_doc(body, defs="", outline=11):
-    """Wraps a drawing in the sticker frame: white die-cut edge + soft shadow."""
+    """white outline + shadow around the drawing"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">
 <defs>
   <filter id="die" x="-15%" y="-15%" width="130%" height="130%">
@@ -130,7 +128,7 @@ def motion(cx, cy, ang, color=LINE):
     return "".join(out)
 
 
-# ───────────────────────── faces (shared by all packs) ─────────────────────────
+# --- faces ---
 
 def eyes(kind, gap, y, ink, s=1.0):
     out = []
@@ -232,7 +230,7 @@ def joy_tears(gap, y, s=1.0):
     return "".join(out)
 
 
-# ───────────────────────── Pack 1 · Mochi & Bao (cozy duo) ─────────────────────────
+# --- mochi & bao ---
 
 def bun_body(fill, rx=118, ry=104):
     return (f'<path d="M{-rx} {ry*0.3} C{-rx} {-ry*1.08} {rx} {-ry*1.08} {rx} {ry*0.3} '
@@ -328,7 +326,7 @@ def pack_mochi():
     return s
 
 
-# ───────────────────────── Pack 2 · Pip the Penguin (Telegram style) ─────────────────────────
+# --- pip ---
 
 PIP_DEFS = """
 <linearGradient id="pipBody" x1="0" y1="0" x2="0" y2="1">
@@ -403,7 +401,7 @@ def pack_pip():
     return s
 
 
-# ───────────────────────── Pack 3 · Blobs (expressive emoji) ─────────────────────────
+# --- blobs ---
 
 BLOB_DEFS = """
 <radialGradient id="blobY" cx=".42" cy=".32" r=".75">
@@ -474,7 +472,7 @@ def render(svg, dest, px=SIZE):
 
 def main():
     if not shutil.which("rsvg-convert"):
-        sys.exit("rsvg-convert not found — install it with: brew install librsvg")
+        sys.exit("rsvg-convert not found - install it with: brew install librsvg")
     keep_svg = "--svg" in sys.argv
     for pack, (build, order) in PACKS.items():
         art = build()

@@ -43,7 +43,7 @@ final routerNotifierProvider = Provider<RouterNotifier>((ref) {
   return RouterNotifier(ref);
 });
 
-// ── Root Key & Router Provider ──────────────────────────────────────────────
+// Root Key & Router Provider
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -98,7 +98,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const LockScreen(),
       ),
 
-      // ── Stateful Navigation Shell (Bottom Nav Tabs) ───────────────────────
+      // Stateful Navigation Shell (Bottom Nav Tabs)
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AuthGate(navigationShell: navigationShell);
@@ -131,7 +131,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
 
-      // ── Full-Screen Routes (Hides Bottom Nav) ─────────────────────────────
+      // Full-Screen Routes (Hides Bottom Nav)
       GoRoute(
         path: '/chat/conversation/:chatId',
         parentNavigatorKey: _rootNavigatorKey,
@@ -149,7 +149,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Deliberately flat, not nested under /settings: these are opened with
       // context.push(), and pushing a NESTED route also builds a second copy
-      // of its parent underneath — so Back would land on a duplicate page.
+      // of its parent underneath - so Back would land on a duplicate page.
       GoRoute(
         path: '/settings/notifications',
         parentNavigatorKey: _rootNavigatorKey,
@@ -232,7 +232,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           }
 
           if (user == null) {
-            // don't silently render a broken screen — make the failure visible
+            // don't silently render a broken screen - make the failure visible
             return const Scaffold(
               body: Center(
                 child: Text('No profile data — this route needs a userId.'),

@@ -94,7 +94,7 @@ class MessageNotifier extends _$MessageNotifier {
     _outcomeSub = queue.outcomes.listen(_onSendOutcome);
     ref.listen<Map<int, List<Message>>>(sendQueueProvider, (previous, next) {
       final pending = next[chatId];
-      // Other chats' uploads tick through here too — ignore those
+      // Other chats' uploads tick through here too - ignore those
       if (!ref.mounted || pending == null) return;
       if (identical(previous?[chatId], pending)) return;
       _syncPending(pending);
@@ -122,7 +122,7 @@ class MessageNotifier extends _$MessageNotifier {
     } catch (_) {}
   }
 
-  // ─────────────────────────── SOCKET LISTENERS ────────────────────────────
+  // SOCKET LISTENERS
 
   void _listenToMessages(ChatSocketDatasource datasource) {
     _messageSub?.cancel();
@@ -162,7 +162,7 @@ class MessageNotifier extends _$MessageNotifier {
           );
 
           if (tempIndex != -1) {
-            // Keep the optimistic bubble's identity → no flicker on confirm
+            // Keep the optimistic bubble's identity -> no flicker on confirm
             updatedList[tempIndex] = newMessage.copyWith(
               localId: updatedList[tempIndex].viewKey,
             );
@@ -230,8 +230,8 @@ class MessageNotifier extends _$MessageNotifier {
   }
 
   /// `chat_read` means two different things depending on who read:
-  ///  • readBy == me  → another of MY devices opened the chat: clear my badge.
-  ///  • readBy == them → the listed messages (and ONLY those) are now read.
+  ///  • readBy == me  -> another of MY devices opened the chat: clear my badge.
+  ///  • readBy == them -> the listed messages (and only those) are now read.
   /// The old handler reset my badge on every event and treated an empty id
   /// list as "everything is read", so ticks turned blue for unread messages.
   void _listenToChatRead(ChatSocketDatasource datasource) {
@@ -337,7 +337,7 @@ class MessageNotifier extends _$MessageNotifier {
     _persistCache(updated);
   }
 
-  /// Adds my reaction, swaps it for another, or takes it off — the way
+  /// Adds my reaction, swaps it for another, or takes it off - the way
   /// Telegram does it: one emoji per person, tapping it again removes it.
   /// The pill appears at once and is reconciled with the server's answer.
   Future<void> toggleReaction(Message message, String emoji) async {
@@ -390,7 +390,7 @@ class MessageNotifier extends _$MessageNotifier {
         .toList();
   }
 
-  // ─────────────────────────── REPLY ───────────────────────────────────────
+  // REPLY
 
   void startReply(Message message) {
     // Can't quote something the server doesn't know about yet
@@ -454,7 +454,7 @@ class MessageNotifier extends _$MessageNotifier {
     }
   }
 
-  // ─────────────────────────── LOAD MESSAGES ───────────────────────────────
+  // LOAD MESSAGES
 
   Future<void> loadMessages() async {
     // Logged out: nothing to load (and the server token is gone anyway).
@@ -502,7 +502,7 @@ class MessageNotifier extends _$MessageNotifier {
 
       // 2. Merge. For the id range the server just returned, the server is the
       //    truth: its copy wins (fresh ticks) and anything we hold in that
-      //    range that it did NOT return was deleted while we were away.
+      //    range that it did not return was deleted while we were away.
       //    (The old merge only ever added, so deleted messages lived in the
       //    cache forever and cached ticks never updated.)
       final serverIds = filtered.map((m) => m.id).toSet();
@@ -589,7 +589,7 @@ class MessageNotifier extends _$MessageNotifier {
     }
   }
 
-  // ─────────────────────────── MUTATIONS ───────────────────────────────────
+  // MUTATIONS
 
   Future<void> deleteMessage(int chatId, int messageId) async {
     final updated = _withoutMessage(messageId);
@@ -633,7 +633,7 @@ class MessageNotifier extends _$MessageNotifier {
   }
 
   /// Shows the bubble immediately and hands the actual sending to the app-wide
-  /// [SendQueue] (text lane — never waits behind an upload). The result comes
+  /// [SendQueue] (text lane - never waits behind an upload). The result comes
   /// back through [_onSendOutcome].
   Future<void> sendMessageFunction(Message draft) async {
     final message = draft.copyWith(replyTo: _consumeReply());
@@ -700,11 +700,11 @@ class MessageNotifier extends _$MessageNotifier {
 
   void dismissFailed(int messageId) => cancelSend(messageId);
 
-  // ─────────────────────────── SEND QUEUE ──────────────────────────────────
+  // SEND QUEUE
 
   /// Mirrors the queue's view of this chat's pending messages into [state]:
-  /// live upload progress, failures, and — after leaving and re-opening the
-  /// chat — the bubbles of uploads that are still running.
+  /// live upload progress, failures, and - after leaving and re-opening the
+  /// chat - the bubbles of uploads that are still running.
   void _syncPending(List<Message> pending) {
     if (pending.isEmpty) return;
     final byId = {for (final m in pending) m.id: m};
@@ -749,7 +749,7 @@ class MessageNotifier extends _$MessageNotifier {
           )
         : sent;
     final finalMessage = confirmed.copyWith(
-      // Same widget key as the optimistic bubble → it updates in place
+      // Same widget key as the optimistic bubble -> it updates in place
       localId: temp?.viewKey ?? outcome.tempId,
       replyTo: confirmed.replyTo ?? temp?.replyTo,
     );

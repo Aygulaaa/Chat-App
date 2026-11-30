@@ -21,7 +21,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
     );
 
     // Same per-chat tag the server puts on notification-type pushes, so a
-    // chat has ONE notification however it was posted — and one that the app
+    // chat has one notification however it was posted - and one that the app
     // can clear by tag once the chat is read.
     final chatId = int.tryParse(message.data['chatId']?.toString() ?? '');
     final tag = message.data['tag']?.toString() ??
@@ -75,13 +75,13 @@ class FcmService {
   /// `chatNotificationTag` in notificationService.ts.
   static String chatTag(int chatId) => 'chat_$chatId';
 
-  /// Clears the notification tray for one chat — call it once the messages in
+  /// Clears the notification tray for one chat - call it once the messages in
   /// it have actually been read, so a chat the user has already opened does
   /// not keep sitting in the shade.
   ///
   /// Android: notifications are addressed by (tag, id). The Firebase SDK posts
   /// notification-type pushes as `notify(tag, 0)`, while the background
-  /// handler above posts data-only ones under the chat id — so both are
+  /// handler above posts data-only ones under the chat id - so both are
   /// cancelled here.
   ///
   /// iOS: only notifications this app posted itself can be removed by
@@ -112,7 +112,7 @@ class FcmService {
 
     debugPrint('🔔 FCM Auth Status: ${settings.authorizationStatus}');
 
-    // 2. iOS Foreground Presentation — disabled so in-app overlay is used instead
+    // 2. iOS Foreground Presentation - disabled so in-app overlay is used instead
     await _messaging.setForegroundNotificationPresentationOptions(
       alert: false,
       badge: false,
@@ -143,11 +143,11 @@ class FcmService {
       },
     );
 
-    // 4. Foreground FCM Listener — NO OS notification; in-app overlay handles it
+    // 4. Foreground FCM Listener - NO OS notification; in-app overlay handles it
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       debugPrint('📩 FCM Foreground (suppressed OS banner): ${message.messageId}');
       // In-app overlay is shown by ChatNotifier via socket 'message' event.
-      // Do NOT call showLocalNotification here to avoid duplicate OS banners.
+      // Do not call showLocalNotification here to avoid duplicate OS banners.
     });
 
     // 5. App Launch / Resume Handlers via Notification Taps

@@ -14,17 +14,17 @@ class SettingsTile extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// Short current value shown on the right, before the chevron ("On", "3"…).
+  /// Short current value shown on the right, before the chevron ("On", "3"...).
   final String? value;
 
   /// Replaces value + chevron entirely (e.g. a checkmark).
   final Widget? trailing;
   final VoidCallback? onTap;
 
-  /// Red title, no chevron — for "Log Out", "Turn Off…".
+  /// Red title, no chevron - for "Log Out", "Turn Off...".
   final bool destructive;
 
-  /// Centered accent-colored title with no icon — for action rows.
+  /// Centered accent-colored title with no icon - for action rows.
   final bool centered;
 
   const SettingsTile({

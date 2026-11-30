@@ -7,7 +7,7 @@ String formatBytes(int? bytes) {
   return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
 }
 
-/// Linear upload progress: a bar, "1.2 MB / 4.0 MB · 30%", and a cancel button.
+/// Linear upload progress: a bar, "1.2 MB / 4.0 MB, 30%", and a cancel button.
 /// While the file is still waiting for its turn in the queue it says so
 /// instead of showing a bar stuck at 0%.
 class UploadProgress extends StatelessWidget {
@@ -100,7 +100,7 @@ class UploadProgress extends StatelessWidget {
 
 /// Upload progress on a photo or video, the way Telegram shows it: a ring in
 /// the middle of the picture with a cancel cross inside it, and how much has
-/// gone up underneath. No bar — the picture stays visible behind it.
+/// gone up underneath. No bar - the picture stays visible behind it.
 class MediaUploadOverlay extends StatelessWidget {
   final int? uploadedBytes;
   final int? totalBytes;

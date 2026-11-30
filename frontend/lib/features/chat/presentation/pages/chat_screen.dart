@@ -41,7 +41,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       await _socketDataSource.markChatAsRead(widget.chatId);
       ref.read(chatProvider.notifier).resetUnreadCount(widget.chatId);
       // Opening the chat reads it, so its notifications have served their
-      // purpose — take them out of the tray.
+      // purpose - take them out of the tray.
       await ref.read(fcmServiceProvider).cancelChatNotifications(widget.chatId);
     });
   }
@@ -105,7 +105,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return 'message';
   }
 
-  /// An emoji from the long-press strip is a REACTION on that message — it
+  /// An emoji from the long-press strip is a REACTION on that message - it
   /// lands on the bubble's corner, Telegram-style. It used to be sent as an
   /// ordinary new message.
   void _handleReact(Message message, String emoji) {
@@ -465,7 +465,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 }
 
 /// Shown when the first load of a conversation fails and there is nothing
-/// cached — previously this was indistinguishable from "No messages yet".
+/// cached - previously this was indistinguishable from "No messages yet".
 class _LoadError extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;

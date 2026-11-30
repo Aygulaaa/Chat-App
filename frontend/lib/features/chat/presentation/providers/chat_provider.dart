@@ -20,13 +20,13 @@ part 'chat_provider.g.dart';
 // Data Layer
 // -----------------------------------------------------------------------------
 
-/// HTTP data source — singleton, never auto-disposed.
+/// HTTP data source - singleton, never auto-disposed.
 @Riverpod(keepAlive: true)
 ChatRemoteDatatsources chatRemoteDataSource(Ref ref) {
   return ChatRemoteDatatsources(ref.watch(apiClientProvider));
 }
 
-/// Socket data source — singleton.  The same instance is shared across
+/// Socket data source - singleton.  The same instance is shared across
 /// all providers (chatNotifier, messageNotifier, userStatusNotifier).
 @Riverpod(keepAlive: true)
 ChatSocketDatasource chatSocketDataSource(Ref ref) {
@@ -34,7 +34,7 @@ ChatSocketDatasource chatSocketDataSource(Ref ref) {
 }
 
 // -----------------------------------------------------------------------------
-// Domain Layer — Repository
+// Domain Layer - Repository
 // -----------------------------------------------------------------------------
 
 @Riverpod(keepAlive: true)
@@ -46,7 +46,7 @@ ChatRepository chatRepository(Ref ref) {
 }
 
 // -----------------------------------------------------------------------------
-// Domain Layer — Use Cases
+// Domain Layer - Use Cases
 // -----------------------------------------------------------------------------
 
 @Riverpod(keepAlive: true)

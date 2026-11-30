@@ -131,7 +131,7 @@ export const changePassword = async (req: AuthRequest, res: Response) => {
       req.token
     );
 
-    // Changing the password revokes every other session in the DB — also
+    // Changing the password revokes every other session in the DB - also
     // drop their live sockets so those devices are signed out right away.
     try {
       const io = getIo();

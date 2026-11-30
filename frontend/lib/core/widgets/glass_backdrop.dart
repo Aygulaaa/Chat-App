@@ -3,7 +3,7 @@ import 'package:my_chat_app/core/theme/theme_ext.dart';
 
 /// What every screen's glass sits on: the app gradient with two soft glows in
 /// the palette's colors. It is smooth, so the cards on top only need a
-/// translucent fill — no per-card [BackdropFilter].
+/// translucent fill - no per-card [BackdropFilter].
 class GlassBackdrop extends StatelessWidget {
   final Widget child;
 

@@ -14,7 +14,7 @@ enum _Mode { manage, verify, create }
 enum _After { change, turnOff }
 
 /// Passcode Lock: turn it on, change it, or turn it off. Changing or removing
-/// an existing passcode first requires entering it — previously anyone holding
+/// an existing passcode first requires entering it - previously anyone holding
 /// the unlocked phone could switch the lock off with one tap.
 class AppLockScreen extends ConsumerStatefulWidget {
   const AppLockScreen({super.key});

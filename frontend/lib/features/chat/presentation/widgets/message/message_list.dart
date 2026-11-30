@@ -89,7 +89,7 @@ class _MessageListState extends State<MessageList> {
     final current = widget.messages.map((m) => m.viewKey).toSet();
     final fresh = current.difference(_knownKeys);
 
-    // A page of history (or the first load) is many rows at once → no
+    // A page of history (or the first load) is many rows at once -> no
     // animation. One or two new rows at the bottom is a live message.
     if (fresh.isNotEmpty && fresh.length <= 2 && _knownKeys.isNotEmpty) {
       final newestKeys = widget.messages
@@ -112,7 +112,7 @@ class _MessageListState extends State<MessageList> {
     if (!_scroll.hasClients) return;
     final position = _scroll.position;
 
-    // reverse: true → offset 0 is the newest message, maxScrollExtent the oldest
+    // reverse: true -> offset 0 is the newest message, maxScrollExtent the oldest
     if (position.pixels >= position.maxScrollExtent - 400) {
       widget.onLoadMore?.call();
     }

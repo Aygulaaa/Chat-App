@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// Most widgets pick a new palette up through `Theme.of`. But plenty read
 /// `AppColors.primary` directly, and a `const` widget that does only that has
-/// no reason to rebuild — it would keep the old palette's color until it was
+/// no reason to rebuild - it would keep the old palette's color until it was
 /// next recreated. Marking the whole subtree dirty once per switch fixes that
 /// without remounting anything (scroll positions, routes and state survive).
 class PaletteRebuilder extends StatefulWidget {

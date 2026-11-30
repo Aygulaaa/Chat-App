@@ -222,7 +222,7 @@ async revokeSessionById(
     }
   }
 
-  // 2. Delete strictly by sessionId AND requestingUserId
+  // 2. Delete strictly by sessionId and requestingUserId
   const result = await db.query<{ user_id: number }>(
     `DELETE FROM user_sessions WHERE id = $1 AND user_id = $2 RETURNING user_id`,
     [sessionId, requestingUserId]

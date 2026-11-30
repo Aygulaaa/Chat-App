@@ -1,11 +1,11 @@
 -- =============================================================================
 -- 004_reactions_and_block_visibility.sql                            REQUIRED
 --
--- 1. message_reactions — emoji reactions shown on the corner of a bubble.
+-- 1. message_reactions - emoji reactions shown on the corner of a bubble.
 --    Before this, the emoji strip in the long-press menu sent the emoji as a
 --    brand-new chat message.
 --
--- 2. messages.hidden_from — who a message must NEVER reach.
+-- 2. messages.hidden_from - who a message must never reach.
 --    Blocks were only checked live ("is there a block right now?"). The moment
 --    you unblocked someone, everything they had sent while blocked turned into
 --    ordinary messages: marked delivered, then read, without you ever having
@@ -15,8 +15,8 @@
 --    Messages sent before this migration carry no such record and keep the
 --    old behaviour.
 --
--- HOW TO RUN: Supabase → SQL Editor → paste the whole file → Run.
--- Run BEFORE deploying the new backend. Safe while the old backend is live
+-- HOW TO RUN: Supabase -> SQL Editor -> paste the whole file -> Run.
+-- Run before deploying the new backend. Safe while the old backend is live
 -- (it only adds things the old code ignores) and safe to run twice.
 -- =============================================================================
 

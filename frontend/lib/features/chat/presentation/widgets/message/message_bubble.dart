@@ -28,7 +28,7 @@ class MessageBubble extends StatelessWidget {
   /// Start replying to this message (swipe, or "Reply" in the long-press menu).
   final VoidCallback? onReply;
 
-  /// The quote at the top of a reply was tapped → jump to the original.
+  /// The quote at the top of a reply was tapped -> jump to the original.
   final void Function(int messageId)? onQuoteTap;
 
   /// Re-send a message (text or upload) that failed.
@@ -142,8 +142,8 @@ class MessageBubble extends StatelessWidget {
                       : CrossAxisAlignment.start,
                   children: [
                     // A plain long-press (instead of hijacking text selection)
-                    // opens the menu on EVERY message type — photos, voice
-                    // notes and files included — and never fires twice.
+                    // opens the menu on every message type - photos, voice
+                    // notes and files included - and never fires twice.
                     GestureDetector(
                       onLongPress: () => _openContextMenu(context),
                       onTap: _isFailed ? onRetry : null,
@@ -285,8 +285,7 @@ class _BubbleBody extends StatelessWidget {
     );
   }
 
-  /// A sticker is drawn on its own, Telegram-style: no bubble fill or border,
-  /// the time in the same dark pill photos use, reactions underneath.
+  /// sticker without bubble, time pill + reactions below it
   Widget _buildSticker(BuildContext context, AppColorScheme colors) {
     final sticker = message.sticker!;
     final reply = message.replyTo;
@@ -315,8 +314,7 @@ class _BubbleBody extends StatelessWidget {
               onTap: onQuoteTap == null ? null : () => onQuoteTap!(reply.id),
             ),
           ),
-        // The pill sits just under the sticker's corner rather than on it —
-        // many stickers carry a caption along their bottom edge.
+        // below the image, otherwise it covers the sticker caption
         SizedBox(
           width: size,
           child: Column(
@@ -350,7 +348,7 @@ class _BubbleBody extends StatelessWidget {
   }
 
   /// The reaction pills. On a photo they float over its bottom-left corner;
-  /// in a text bubble they sit under the text, left of the clock — the corner
+  /// in a text bubble they sit under the text, left of the clock - the corner
   /// Telegram puts them in, either way.
   Widget _reactions({required bool onMedia}) {
     return ReactionRow(
@@ -486,7 +484,7 @@ class _ImageTimeOverlay extends StatelessWidget {
             time,
             style: TextStyle(
               fontSize: 10.sp,
-              // Always white: the pill behind it is black in BOTH themes
+              // Always white: the pill behind it is black in both themes
               color: Colors.white.withValues(alpha: 0.92),
             ),
           ),

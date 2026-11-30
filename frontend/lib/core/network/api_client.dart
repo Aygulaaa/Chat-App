@@ -9,7 +9,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 
 /// Carries the HTTP status so callers can tell "you are logged out" (401)
 /// apart from "the server hiccuped" (5xx) instead of string-matching messages.
-/// `toString()` keeps the old `Exception: <message>` shape on purpose — a lot
+/// `toString()` keeps the old `Exception: <message>` shape on purpose - a lot
 /// of UI code strips that prefix before showing the text.
 ///
 /// `retryAfter` is set for throttling-style responses (429 Too Many Attempts)
@@ -158,8 +158,8 @@ class ApiClient {
     } on SocketException {
       throw const ApiException(ApiException.noConnection, 'No internet connection.');
     } on http.ClientException {
-      // What package:http throws for DNS failures, dropped connections…
-      // Its toString() is unreadable ("ClientException with SocketException…").
+      // What package:http throws for DNS failures, dropped connections...
+      // Its toString() is unreadable ("ClientException with SocketException...").
       throw const ApiException(ApiException.noConnection, 'No internet connection.');
     } on HandshakeException {
       rethrow;

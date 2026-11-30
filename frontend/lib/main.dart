@@ -95,7 +95,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         .onSessionRevoked()
         .listen((_) {
           if (!mounted) return;
-          // This device's session was revoked remotely — force logout.
+          // This device's session was revoked remotely - force logout.
           debugPrint('🚫 session_revoked received — logging out');
           ref.read(authProvider.notifier).logout();
         });

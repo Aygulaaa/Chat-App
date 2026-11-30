@@ -100,7 +100,7 @@ export const chatService = {
     fileSize: number,
     replyToId?: number | null
   ) {
-    // Check membership BEFORE uploading, otherwise anyone can fill the
+    // Check membership before uploading, otherwise anyone can fill the
     // Cloudinary account by posting files at chats they don't belong to.
     if (!(await chatRepository.isMember(chatId, senderId))) {
       throw new ChatError(403, 'Access denied: You are not a member of this chat');
@@ -158,7 +158,7 @@ export const chatService = {
 
   /** One emoji per person per message; sending the same one again clears it. */
   async setReaction(messageId: number, userId: number, emoji: string) {
-    // Emoji are 1–2 code points (plus skin tone / ZWJ sequences). A cap keeps
+    // Emoji are 1-2 code points (plus skin tone / ZWJ sequences). A cap keeps
     // someone from storing a paragraph in the reaction pill.
     const clean = emoji.trim();
     if (!clean || [...clean].length > 8 || clean.length > 16) {

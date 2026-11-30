@@ -10,7 +10,7 @@ import 'package:my_chat_app/features/contacts/presentation/providers/contacts_pr
 part 'user_status_notifier.g.dart';
 
 // -----------------------------------------------------------------------------
-// Presentation Layer — User Online Status Notifier
+// Presentation Layer - User Online Status Notifier
 // -----------------------------------------------------------------------------
 
 @Riverpod(keepAlive: true)
@@ -84,7 +84,7 @@ class UserStatusNotifier extends _$UserStatusNotifier {
   }
 
   void _init() {
-    // Logged out (or before auth restored the session) — stay idle.
+    // Logged out (or before auth restored the session) - stay idle.
     if (ref.read(authProvider).user == null) return;
 
     final datasource = ref.read(chatSocketDataSourceProvider);

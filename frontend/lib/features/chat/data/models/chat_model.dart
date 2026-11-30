@@ -52,7 +52,7 @@ class ChatModel extends Chat {
           .map((p) => UserModel.fromJson(p))
           .toList(),
 
-      // Only ever present in the local cache — mute is a per-device setting
+      // Only ever present in the local cache - mute is a per-device setting
       isMuted: json['isMuted'] == true,
     );
   }

@@ -12,7 +12,7 @@ class SwipeToReply extends StatefulWidget {
   final VoidCallback? onReply;
 
   /// Own messages sit on the right and are pulled LEFT; others are pulled right
-  /// — so the bubble always moves toward the empty side of the screen.
+  /// - so the bubble always moves toward the empty side of the screen.
   final bool swipeLeft;
 
   const SwipeToReply({

@@ -23,7 +23,7 @@ import 'package:my_chat_app/features/settings/presentation/providers/settings_pr
 part 'chat_notifier.g.dart';
 
 // -----------------------------------------------------------------------------
-// Presentation Layer — Chat Notifier
+// Presentation Layer - Chat Notifier
 // -----------------------------------------------------------------------------
 
 @Riverpod(keepAlive: true)
@@ -40,7 +40,7 @@ class ChatNotifier extends _$ChatNotifier {
   ChatState build() {
     // Keep this provider independent from AuthNotifier: AuthNotifier must
     // never invalidate us (that is a CircularDependencyError). Watching the
-    // auth state instead makes Riverpod rebuild us on login AND logout.
+    // auth state instead makes Riverpod rebuild us on login and logout.
     final auth = ref.watch(authProvider);
     final userId = auth.user?.id;
 
@@ -148,7 +148,7 @@ class ChatNotifier extends _$ChatNotifier {
         .catchError((_) {});
   }
 
-  // ─────────────────────────── SOCKET EVENTS ───────────────────────────────
+  // SOCKET EVENTS
 
   void _listenSocketEvents() {
     final datasource = ref.read(chatSocketDataSourceProvider);
@@ -188,7 +188,7 @@ class ChatNotifier extends _$ChatNotifier {
               }
             }
 
-            // Honor the global push toggle too — "mute all notifications" in
+            // Honor the global push toggle too - "mute all notifications" in
             // Settings should silence the in-app overlay just as much as it
             // silences the OS-level push the server sends.
             final globalSettings = ref.read(settingsProvider).value;
@@ -345,7 +345,7 @@ class ChatNotifier extends _$ChatNotifier {
         final readBy = int.tryParse(data['readBy']?.toString() ?? '');
         final bool iReadIt = readBy != null && readBy == myId;
 
-        // I read this chat — here or on another device. Either way its
+        // I read this chat - here or on another device. Either way its
         // notifications are stale now, so clear them from the tray.
         if (iReadIt) {
           ref.read(fcmServiceProvider).cancelChatNotifications(chatId);
@@ -359,8 +359,8 @@ class ChatNotifier extends _$ChatNotifier {
         final updatedChats = state.chats.map((chat) {
           if (chat.id != chatId) return chat;
 
-          // I read it (on any of my devices) → MY badge clears.
-          // Someone else read it → my badge is none of their business; only
+          // I read it (on any of my devices) -> MY badge clears.
+          // Someone else read it -> my badge is none of their business; only
           // the tick on my own last message may change.
           if (iReadIt) return chat.copyWith(unreadCount: 0);
 
@@ -417,7 +417,7 @@ class ChatNotifier extends _$ChatNotifier {
       removeChatFromList(deletedChatId);
     });
 
-    /// ✅ MESSAGE DELETED — if it was the one shown in the chat list preview,
+    /// ✅ MESSAGE DELETED - if it was the one shown in the chat list preview,
     /// refetch so the row doesn't keep displaying a message that no longer exists
     _messageDeletedSub = datasource.onMessageDeleted().listen((data) {
       if (!ref.mounted) return;
@@ -429,7 +429,7 @@ class ChatNotifier extends _$ChatNotifier {
     });
   }
 
-  // ─────────────────────────── LOAD CHATS ──────────────────────────────────
+  // LOAD CHATS
 
   Future<void> loadChats() async {
     // Never talk to the server (or the socket) while logged out.
@@ -502,7 +502,7 @@ class ChatNotifier extends _$ChatNotifier {
     }
   }
 
-  // ─────────────────────────── STATE MUTATIONS ─────────────────────────────
+  // STATE MUTATIONS
 
   void resetUnreadCount(int chatId) {
     final updated = state.chats.map((chat) {
@@ -558,7 +558,7 @@ class ChatNotifier extends _$ChatNotifier {
     _persistCache();
   }
 
-  // ─────────────────────────── MUTATIONS ───────────────────────────────────
+  // MUTATIONS
 
   Future<void> updateGroupInfo(
     int chatId, {

@@ -4,16 +4,16 @@
 -- Nothing in the new code depends on this file, but section 1 closes what is
 -- potentially the biggest hole in the whole project. Safe to run repeatedly.
 -- Read the comments: a few statements can fail if your data already violates
--- the rule they add — each one says what to do in that case.
+-- the rule they add - each one says what to do in that case.
 -- =============================================================================
 
 
 -- -----------------------------------------------------------------------------
--- 1. ROW LEVEL SECURITY  ← most important part of this file
+-- 1. ROW LEVEL SECURITY  <- most important part of this file
 -- -----------------------------------------------------------------------------
 -- Supabase automatically exposes every table in the `public` schema through a
 -- REST API at https://<project>.supabase.co/rest/v1/<table>. Anyone holding the
--- project's ANON key can call it — and the anon key is NOT a secret (yours is
+-- project's ANON key can call it - and the anon key is not a secret (yours is
 -- sitting, commented out, in frontend/.env, which is bundled into the app).
 --
 -- With RLS DISABLED on a table, that API returns every row to anyone:
@@ -23,10 +23,10 @@
 -- which owns the tables, and owners bypass RLS. So we enable RLS and add NO
 -- policies = "deny everything that comes through the public API".
 --
--- Check the current state first (Dashboard → Table Editor shows an
+-- Check the current state first (Dashboard -> Table Editor shows an
 -- "RLS disabled" badge), or run:
 --   SELECT relname, relrowsecurity FROM pg_class
---    WHERE relnamespace = 'public'::regnamespace AND relkind = 'r';
+--    WHERE relnamespace = 'public'::regnamespace and relkind = 'r';
 ALTER TABLE public.users          ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_sessions  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_settings  ENABLE ROW LEVEL SECURITY;
@@ -43,7 +43,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, aut
 
 -- AFTER running this, restart the backend and send a message. If the backend
 -- suddenly gets "permission denied" or empty results, your DATABASE_URL is not
--- using the table-owner role — tell me and we'll add a policy for that role.
+-- using the table-owner role - tell me and we'll add a policy for that role.
 
 
 -- -----------------------------------------------------------------------------
@@ -53,15 +53,15 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, aut
 --    SELECT DISTINCT to paper over duplicates; this makes them impossible.
 --    If it fails with "could not create unique index", remove duplicates first:
 --      DELETE FROM chat_members a USING chat_members b
---       WHERE a.ctid < b.ctid AND a.chat_id = b.chat_id AND a.user_id = b.user_id;
+--       WHERE a.ctid < b.ctid and a.chat_id = b.chat_id and a.user_id = b.user_id;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_chat_members_chat_user
   ON public.chat_members (chat_id, user_id);
 
 -- b) One contacts row per direction. addContact/blockUser do "UPDATE, and if
---    nothing was updated, INSERT" — two fast taps can insert two rows.
+--    nothing was updated, INSERT" - two fast taps can insert two rows.
 --    If it fails, dedupe first:
 --      DELETE FROM contacts a USING contacts b
---       WHERE a.ctid < b.ctid AND a.user_id = b.user_id
+--       WHERE a.ctid < b.ctid and a.user_id = b.user_id
 --         AND a.contact_user_id = b.contact_user_id;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_contacts_pair
   ON public.contacts (user_id, contact_user_id);
@@ -69,11 +69,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_contacts_pair
 -- c) Usernames. Login lowercases what the user types, so "Bob" and "bob" must
 --    not both exist. You very likely already have UNIQUE(username); this adds
 --    the case-insensitive version. If it fails you have two accounts whose
---    names differ only by case — rename one, then re-run.
+--    names differ only by case - rename one, then re-run.
 CREATE UNIQUE INDEX IF NOT EXISTS uq_users_username_lower
   ON public.users (LOWER(username));
 
--- d) Session lookups happen on EVERY request, by token_hash.
+-- d) Session lookups happen on every request, by token_hash.
 CREATE UNIQUE INDEX IF NOT EXISTS uq_user_sessions_token_hash
   ON public.user_sessions (token_hash);
 
@@ -81,7 +81,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_user_sessions_token_hash
 -- -----------------------------------------------------------------------------
 -- 3. INDEXES for the hot queries
 -- -----------------------------------------------------------------------------
--- Message history: WHERE chat_id = ? AND id < ? ORDER BY id DESC LIMIT 50
+-- Message history: WHERE chat_id = ? and id < ? ORDER BY id DESC LIMIT 50
 CREATE INDEX IF NOT EXISTS idx_messages_chat_id_id
   ON public.messages (chat_id, id DESC);
 
@@ -89,7 +89,7 @@ CREATE INDEX IF NOT EXISTS idx_messages_chat_id_id
 CREATE INDEX IF NOT EXISTS idx_messages_chat_created
   ON public.messages (chat_id, created_at DESC);
 
--- Unread badge: WHERE chat_id = ? AND read_at IS NULL
+-- Unread badge: WHERE chat_id = ? and read_at IS NULL
 CREATE INDEX IF NOT EXISTS idx_messages_chat_unread
   ON public.messages (chat_id, sender_id)
   WHERE read_at IS NULL;
@@ -103,7 +103,7 @@ CREATE INDEX IF NOT EXISTS idx_messages_undelivered
 CREATE INDEX IF NOT EXISTS idx_chat_members_user
   ON public.chat_members (user_id);
 
--- Block checks run in BOTH directions inside almost every message query.
+-- Block checks run in both directions inside almost every message query.
 -- uq_contacts_pair covers (user_id, contact_user_id); this covers the reverse.
 CREATE INDEX IF NOT EXISTS idx_contacts_reverse
   ON public.contacts (contact_user_id, user_id)
@@ -160,11 +160,11 @@ END $$;
 
 
 -- -----------------------------------------------------------------------------
--- 5. OPTIONAL — purge dead sessions nightly
+-- 5. OPTIONAL - purge dead sessions nightly
 -- -----------------------------------------------------------------------------
 -- The backend now refuses sessions idle for 60+ days, but the rows stay in the
 -- table forever. To clean them up automatically, enable the pg_cron extension
--- (Dashboard → Database → Extensions → pg_cron) and then run:
+-- (Dashboard -> Database -> Extensions -> pg_cron) and then run:
 --
 --   SELECT cron.schedule(
 --     'purge-dead-sessions', '0 3 * * *',

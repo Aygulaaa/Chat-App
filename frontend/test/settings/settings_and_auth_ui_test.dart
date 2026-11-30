@@ -28,7 +28,7 @@ import 'package:my_chat_app/features/settings/presentation/providers/settings_pr
 
 const _user = UserEntity(id: 1, username: 'aygul', bio: 'Building things ✨');
 
-// ── Fakes: no network, no Hive ───────────────────────────────────────────────
+// Fakes: no network, no Hive
 
 class FakeAuth extends AuthNotifier {
   FakeAuth({this.loggedIn = true, this.wrongPassword = false});
@@ -126,7 +126,7 @@ class FakeLocalAuth extends LocalAuthNotifier {
   }
 }
 
-// ── Harness ──────────────────────────────────────────────────────────────────
+// Harness
 
 /// Real fonts make the optional screenshots readable. Purely cosmetic: if
 /// the SDK's font cache isn't where we expect, tests run with the default
@@ -341,7 +341,7 @@ void main() {
     testWidgets('appearance: picking a preview saves the theme', (tester) async {
       final h = await pump(tester, const AppearanceSettingsScreen());
       await shot(tester, 'appearance_dark');
-      await tester.tap(find.text('Midnight')); // already selected → no-op
+      await tester.tap(find.text('Midnight')); // already selected -> no-op
       // Another dark palette is a device choice: nothing goes to the server
       await tester.tap(find.text('Violet'));
       await tester.pumpAndSettle();

@@ -273,7 +273,7 @@ final class VioletColors extends DarkColors {
   @override
   Color get accent => const Color(0xFFC9B2FF);
 
-  // Deeper than primary → accent, so white text and icons stay readable on it
+  // Deeper than primary -> accent, so white text and icons stay readable on it
   @override
   LinearGradient get primaryGradient => const LinearGradient(
     colors: [Color(0xFF6B4BC8), Color(0xFFA688F5)],
@@ -332,7 +332,7 @@ final class BurgundyColors extends DarkColors {
   @override
   Color get accent => const Color(0xFFE58FA3);
 
-  // Deeper than primary → accent, so white text and icons stay readable on it
+  // Deeper than primary -> accent, so white text and icons stay readable on it
   @override
   LinearGradient get primaryGradient => const LinearGradient(
     colors: [Color(0xFF7A1D36), Color(0xFFC24C69)],

@@ -11,11 +11,11 @@ class SecureStorageService {
 
   final FlutterSecureStorage _storage;
 
-  /// IMPORTANT — do NOT set `IOSOptions(accessibility: …)` here.
+  /// IMPORTANT - do not set `IOSOptions(accessibility: ...)` here.
   ///
   /// On iOS the plugin includes the accessibility level in every Keychain
   /// lookup. Change it and items saved under the previous level become
-  /// invisible to read/update — but they still exist, so the next write fails
+  /// invisible to read/update - but they still exist, so the next write fails
   /// with "-25299 The specified item already exists in the keychain" and
   /// nobody can log in. (Keychain items also survive app reinstalls.)
   /// The default, `unlocked`, is also the stricter choice.

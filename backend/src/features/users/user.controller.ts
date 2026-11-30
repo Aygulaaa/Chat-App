@@ -3,7 +3,7 @@ import { userService } from './user.service';
 import { AuthRequest } from '../../middleware/auth.middleware';
 import db from '../../db';
 
-// Same rules as registration (auth.service) — the profile editor must not be
+// Same rules as registration (auth.service) - the profile editor must not be
 // a way around them, but also must not reject names registration accepted.
 const isValidUsername = (name: string) =>
   name.length >= 3 && name.length <= 30 && !/[\u0000-\u001f\u007f]/.test(name);
@@ -106,7 +106,7 @@ export const userController = {
         return res.status(400).json({ error: 'fcmToken is required' });
       }
 
-      // A device token belongs to ONE account. Without the first statement, a
+      // A device token belongs to one account. Without the first statement, a
       // phone that logs into account B keeps receiving account A's messages.
       await db.query('UPDATE users SET fcm_token = NULL WHERE fcm_token = $1 AND id != $2', [fcmToken, userId]);
       await db.query('UPDATE users SET fcm_token = $1 WHERE id = $2', [fcmToken, userId]);

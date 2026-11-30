@@ -173,7 +173,7 @@ void main() {
     expect(container.read(authProvider).isAuthenticated, isTrue);
 
     // Make a real auth-dependent provider part of the graph, exactly like the
-    // UI does — logout must reset it through the dependency, never by
+    // UI does - logout must reset it through the dependency, never by
     // invalidating it from the auth notifier.
     final sub = container.listen(chatProvider, (previous, next) {});
     addTearDown(sub.close);

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:my_chat_app/core/theme/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Which dark palette this device uses (Midnight, Violet, Burgundy…).
+/// Which dark palette this device uses (Midnight, Violet, Burgundy...).
 ///
 /// Light vs dark is an account setting and syncs through the server, which
 /// only knows those two values. The palette is a purely visual, per-device

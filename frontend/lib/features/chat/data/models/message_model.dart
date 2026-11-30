@@ -76,7 +76,7 @@ class MessageModel extends Message {
     );
   }
 
-  /// `[{userId, emoji}, …]` → entities. Rows without a user or an emoji are
+  /// `[{userId, emoji}, ...]` -> entities. Rows without a user or an emoji are
   /// dropped rather than rendered as empty pills.
   static List<MessageReaction> parseReactions(dynamic raw) {
     if (raw is! List) return const [];
@@ -91,7 +91,7 @@ class MessageModel extends Message {
     return result;
   }
 
-  /// Any [Message] (not just models) → model. `copyWith` on the entity returns
+  /// Any [Message] (not just models) -> model. `copyWith` on the entity returns
   /// a plain [Message]; without this those rows could never be cached again.
   factory MessageModel.fromEntity(Message m) {
     if (m is MessageModel) return m;

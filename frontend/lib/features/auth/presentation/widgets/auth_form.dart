@@ -38,7 +38,7 @@ class _AuthFormState extends ConsumerState<AuthForm> {
 
   Timer? _lockoutTimer;
 
-  /// Field errors stay hidden until the first submit attempt — nobody wants
+  /// Field errors stay hidden until the first submit attempt - nobody wants
   /// to be told "too short" while typing the second character.
   bool _submitted = false;
 
@@ -62,7 +62,7 @@ class _AuthFormState extends ConsumerState<AuthForm> {
   }
 
   void _onFieldChanged() {
-    // Typing is the user's answer to a server error — clear it
+    // Typing is the user's answer to a server error - clear it
     if (ref.read(authProvider).error != null) {
       ref.read(authProvider.notifier).clearError();
     }
@@ -106,7 +106,7 @@ class _AuthFormState extends ConsumerState<AuthForm> {
 
   void _submit() {
     if (ref.read(authProvider).isLoading) return;
-    // Still cooling down from a brute-force lockout — the server said wait.
+    // Still cooling down from a brute-force lockout - the server said wait.
     if (ref.read(authProvider).isLockedOut) return;
 
     setState(() => _submitted = true);
@@ -146,7 +146,7 @@ class _AuthFormState extends ConsumerState<AuthForm> {
         ? null
         : ErrorHandler.getReadableErrorMessage(state.error);
 
-    // Brute-force lockout countdown — the server tells us how long to wait.
+    // Brute-force lockout countdown - the server tells us how long to wait.
     ref.listen<AuthState>(authProvider, (previous, next) {
       final seconds = next.retryAfterSeconds;
       if (seconds != null && seconds > 0) {
@@ -403,7 +403,7 @@ class _BrandMark extends StatelessWidget {
   }
 }
 
-/// Soft brand-colored light in a corner. A plain radial gradient — the old
+/// Soft brand-colored light in a corner. A plain radial gradient - the old
 /// full-screen BackdropFilter blur cost a lot of GPU for the same effect.
 class _Glow extends StatelessWidget {
   final double size;

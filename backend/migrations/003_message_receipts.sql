@@ -1,15 +1,15 @@
 -- =============================================================================
 -- 003_message_receipts.sql                                          REQUIRED
--- Delivered / read status per message AND per recipient.
+-- Delivered / read status per message and per recipient.
 --
--- WHY: `messages.delivered_at` / `messages.read_at` hold ONE value per message.
+-- WHY: `messages.delivered_at` / `messages.read_at` hold one value per message.
 -- That is fine for a 1-to-1 chat, but in a group it means "somebody read it":
 --   • the sender saw blue ticks as soon as the first member opened the chat;
---   • every OTHER member's unread badge dropped to 0 for messages they had
+--   • every other member's unread badge dropped to 0 for messages they had
 --     never opened (the badge counted `read_at IS NULL`).
 --
--- HOW TO RUN: Supabase → SQL Editor → paste the whole file → Run.
--- Run BEFORE deploying the new backend. Safe while the old backend is live
+-- HOW TO RUN: Supabase -> SQL Editor -> paste the whole file -> Run.
+-- Run before deploying the new backend. Safe while the old backend is live
 -- (it only adds things the old code ignores) and safe to run twice.
 -- =============================================================================
 
@@ -27,7 +27,7 @@ BEGIN
   --    A row is created the first time that recipient's device receives the
   --    message; read_at is filled in when they open the chat.
   --    ON DELETE CASCADE: deleting a message (or an account) removes its
-  --    receipts automatically — nothing to clean up in application code.
+  --    receipts automatically - nothing to clean up in application code.
   EXECUTE format($sql$
     CREATE TABLE IF NOT EXISTS public.message_receipts (
       message_id   %s NOT NULL REFERENCES public.messages(id) ON DELETE CASCADE,
@@ -41,7 +41,7 @@ BEGIN
   --    Unread badge = messages with id > pointer. Counting that is one index
   --    range scan; counting "messages with no read receipt of mine" would be
   --    an anti-join over the whole history on every chat-list load.
-  --    Deliberately NOT a foreign key: the pointed-at message may be deleted
+  --    Deliberately not a foreign key: the pointed-at message may be deleted
   --    later and the pointer must survive that.
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.columns
@@ -97,12 +97,12 @@ UPDATE public.chat_members cm
    AND seen.user_id = cm.user_id
    AND cm.last_read_message_id IS NULL;
 
--- 5. Verify — expect the new table's row count and the new column.
+-- 5. Verify - expect the new table's row count and the new column.
 SELECT (SELECT COUNT(*) FROM public.message_receipts) AS receipts,
        (SELECT COUNT(*) FROM information_schema.columns
          WHERE table_schema = 'public' AND table_name = 'chat_members'
            AND column_name = 'last_read_message_id') AS pointer_column_exists;
 
--- NOTE: messages.delivered_at / messages.read_at are KEPT. They now mean
--- "delivered to / read by EVERY recipient" — that is what drives the sender's
+-- NOTE: messages.delivered_at / messages.read_at are kept. They now mean
+-- "delivered to / read by every recipient" - that is what drives the sender's
 -- ✓✓ and blue ✓✓, exactly like WhatsApp groups.

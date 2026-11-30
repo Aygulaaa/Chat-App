@@ -9,7 +9,7 @@ import 'package:my_chat_app/core/theme/theme_ext.dart';
 
 /// Telegram-style collapsing profile header. Fully open, the photo fills the
 /// area edge to edge with the name and status over a scrim. Scrolling up makes
-/// it shorter — and once it is down to the bar, the page swaps to a frosted
+/// it shorter - and once it is down to the bar, the page swaps to a frosted
 /// nav bar with a small round avatar.
 ///
 /// That swap is deliberately a **switch, not a morph**: the photo never
@@ -98,7 +98,7 @@ class ProfilePhotoHeader extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // The photo. Full width the whole way down — it only gets shorter,
+          // The photo. Full width the whole way down - it only gets shorter,
           // and the bar is drawn on top of its last sliver.
           Positioned(
             top: 0,
@@ -188,7 +188,7 @@ class ProfilePhotoHeader extends StatelessWidget {
   }
 }
 
-/// First letter on the brand gradient — used whenever there is no photo, and
+/// First letter on the brand gradient - used whenever there is no photo, and
 /// while one is loading.
 class _Fallback extends StatelessWidget {
   final String title;

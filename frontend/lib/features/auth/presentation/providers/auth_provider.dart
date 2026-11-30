@@ -77,7 +77,7 @@ class AuthNotifier extends _$AuthNotifier {
   @override
   AuthState build() {
     // Any authenticated request that comes back 401 means this session was
-    // revoked or expired — sign out instead of leaving the user in a broken,
+    // revoked or expired - sign out instead of leaving the user in a broken,
     // half-logged-in app where every screen shows an error.
     final api = ref.watch(apiClientProvider);
     api.onUnauthorized = () {
@@ -222,7 +222,7 @@ class AuthNotifier extends _$AuthNotifier {
       if (!ref.mounted) return;
 
       // Only an explicit 401 means the session is dead. A 5xx, a timeout or
-      // the host's "waking up" HTML page must NOT sign the user out — stay on
+      // the host's "waking up" HTML page must not sign the user out - stay on
       // the cached session and let normal retries recover.
       if (e is ApiException && e.isUnauthorized) {
         await logout();

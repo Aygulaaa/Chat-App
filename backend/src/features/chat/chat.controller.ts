@@ -12,7 +12,7 @@ const MAX_GROUP_MEMBERS = 256;
 
 /**
  * Sends the error to the client. Only `ChatError`s carry text that is safe to
- * show; everything else (pg errors, Cloudinary errors…) is logged and replaced
+ * show; everything else (pg errors, Cloudinary errors...) is logged and replaced
  * by the generic fallback so internals never leak.
  */
 function fail(res: Response, err: unknown, fallback: string, tag: string) {
@@ -67,7 +67,7 @@ async function getSenderName(senderId: number): Promise<string> {
 }
 
 /**
- * Fan-out after a message is stored. Runs AFTER the HTTP response is sent so a
+ * Fan-out after a message is stored. Runs after the HTTP response is sent so a
  * slow FCM call can't delay (or fail) the sender's request.
  */
 function deliverInBackground(
@@ -227,7 +227,7 @@ export const chatController = {
       const result = await chatService.setReaction(messageId, requesterId, emoji);
 
       // Everyone gets the list with reactions from people they block removed
-      // — including the person who just reacted, whose HTTP answer would
+      // - including the person who just reacted, whose HTTP answer would
       // otherwise race (and win) against their own filtered socket event.
       const reactorIds = result.reactions.map((r) => Number(r.userId));
       const blocked = await chatRepository.blockedPairs([
@@ -290,7 +290,7 @@ export const chatController = {
       if (ids.some((id) => id === null)) {
         return res.status(400).json({ error: 'memberIds must be positive integers' });
       }
-      // Only our own uploads may be used as an avatar — never an arbitrary URL
+      // Only our own uploads may be used as an avatar - never an arbitrary URL
       // that every member's device would then be made to fetch.
       const cleanAvatar =
         typeof avatar === 'string' && /^https:\/\/res\.cloudinary\.com\//.test(avatar) ? avatar : null;
@@ -385,7 +385,7 @@ export const chatController = {
         return res.status(404).json({ error: 'Message not found or not authorized' });
       }
 
-      // Use the chat the message REALLY belonged to, not the id from the URL,
+      // Use the chat the message really belonged to, not the id from the URL,
       // so a crafted URL can't push delete events into an unrelated chat.
       const chatId = Number(deleted.chatId);
       const io = req.app.get('io');

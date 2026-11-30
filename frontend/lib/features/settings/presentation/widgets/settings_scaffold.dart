@@ -35,7 +35,7 @@ class SettingsScaffold extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
                 color: context.textPrimary,
                 tooltip: 'Back',
-                // maybePop (not pop) so a page's PopScope gets a say — e.g.
+                // maybePop (not pop) so a page's PopScope gets a say - e.g.
                 // step 2 of Change Password goes back to step 1.
                 onPressed: () => Navigator.of(context).maybePop(),
               )

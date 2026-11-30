@@ -34,7 +34,7 @@ Future<void> showMessageContextMenu({
   );
 }
 
-// ─── Custom Overlay Route ───────────────────────────────────────────────────
+// Custom Overlay Route
 
 class _ContextMenuRoute extends RawDialogRoute<void> {
   _ContextMenuRoute({
@@ -84,7 +84,7 @@ class _ContextMenuRoute extends RawDialogRoute<void> {
         );
 }
 
-// ─── Context Menu Overlay Page ───────────────────────────────────────────────
+// Context Menu Overlay Page
 
 class _ContextMenuPage extends StatefulWidget {
   final Message message;
@@ -129,7 +129,7 @@ class _ContextMenuPageState extends State<_ContextMenuPage> {
   Widget build(BuildContext context) {
     final isImage = widget.message.fileType == MessageType.image;
     final sticker = widget.message.sticker;
-    // A sticker's text is only its token — nothing worth copying.
+    // no copy for stickers
     final hasText = sticker == null &&
         widget.message.text != null &&
         widget.message.text!.isNotEmpty;

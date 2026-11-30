@@ -216,7 +216,7 @@ class PasswordStrengthMeter extends StatelessWidget {
 
   const PasswordStrengthMeter({super.key, required this.password});
 
-  /// 0 (empty) … 4 (strong). Length matters most; variety adds to it.
+  /// 0 (empty) ... 4 (strong). Length matters most; variety adds to it.
   static int score(String p) {
     if (p.isEmpty) return 0;
     if (p.length < 6) return 1;

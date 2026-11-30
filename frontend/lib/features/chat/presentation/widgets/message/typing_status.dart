@@ -23,7 +23,7 @@ class TypingStatusText extends ConsumerWidget {
       messageProvider(chatId).select((s) => s.typingStatus),
     );
 
-    // ✅ Single watch — no duplicate
+    // ✅ Single watch - no duplicate
     final userStatus = ref.watch(userStatusProvider);
     final lastSeen = userStatus.lastSeen[otherUserId];
     final lastSeenFuzzy = userStatus.lastSeenFuzzy[otherUserId];

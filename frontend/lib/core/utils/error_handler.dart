@@ -8,7 +8,7 @@ import 'package:my_chat_app/core/network/api_client.dart';
 
 /// Turns any thrown object into a sentence a person can act on:
 /// **what happened** + **what to do next**. Never class names, codes or
-/// stack fragments — those go to the debug console instead.
+/// stack fragments - those go to the debug console instead.
 ///
 /// Every place that shows an error to the user goes through
 /// [getReadableErrorMessage].
@@ -26,7 +26,7 @@ class ErrorHandler {
   static String _translate(dynamic error) {
     if (error == null) return _generic;
 
-    // ── Typed errors first: no guessing from text ────────────────────────
+    // Typed errors first: no guessing from text
     if (error is ApiException) return _fromApi(error);
 
     if (error is PlatformException) return _fromPlatform(error);
@@ -49,11 +49,11 @@ class ErrorHandler {
           'to the latest version, or try again in a few minutes.';
     }
 
-    // Dart `Error`s (StateError, RangeError…) are bugs in our code. Their text
+    // Dart `Error`s (StateError, RangeError...) are bugs in our code. Their text
     // is for developers and is never useful to the person using the app.
     if (error is Error) return _generic;
 
-    // ── Everything else: inspect the text ────────────────────────────────
+    // Everything else: inspect the text
     final text = _stripPrefix(error.toString());
     final lower = text.toLowerCase();
 
@@ -86,7 +86,7 @@ class ErrorHandler {
     return _looksTechnical(text) ? _generic : text;
   }
 
-  // ── Messages ─────────────────────────────────────────────────────────────
+  // Messages
 
   static const _offline =
       "Can't reach the server. Check your Wi-Fi or mobile data, then try "
@@ -164,7 +164,7 @@ class ErrorHandler {
     }
     if (e.statusCode >= 500) return _serverDown;
 
-    // 400-level: the server's text is written for users — keep it unless it
+    // 400-level: the server's text is written for users - keep it unless it
     // leaked something technical.
     return _looksTechnical(e.message) ? _generic : e.message;
   }

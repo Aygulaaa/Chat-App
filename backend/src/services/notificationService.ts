@@ -14,8 +14,8 @@ interface SendChatPushPayload {
 
 /**
  * All notifications for one chat share this key. It makes a chat's messages
- * collapse into a single notification instead of stacking, and — the reason it
- * exists — gives the app a handle it can use to clear that chat's notification
+ * collapse into a single notification instead of stacking, and - the reason it
+ * exists - gives the app a handle it can use to clear that chat's notification
  * once the messages have actually been read.
  */
 const chatNotificationTag = (chatId: number | string) => `chat_${chatId}`;
@@ -46,7 +46,7 @@ export async function sendChatPushNotification(payload: SendChatPushPayload): Pr
           sound: 'default',
           channelId: 'chat_messages',
           priority: 'max',
-          // Posted as notify(tag, 0) — one notification per chat, and the
+          // Posted as notify(tag, 0) - one notification per chat, and the
           // client cancels it by this exact tag when the chat is read.
           tag,
         },
@@ -79,7 +79,7 @@ export async function sendChatPushNotification(payload: SendChatPushPayload): Pr
 const STICKER_TOKEN = /^\[sticker:[a-z0-9_]+\/[a-z0-9_]+\]$/;
 
 /**
- * Send FCM push notifications to all chat members who are NOT actively
+ * Send FCM push notifications to all chat members who are not actively
  * viewing this chat right now. Works for both socket and REST send flows.
  *
  * @param io         - Socket.io server instance (pass null if unavailable)
@@ -96,7 +96,7 @@ export async function sendPushToMembers(
   body: string,
   messageId?: number
 ): Promise<void> {
-  // One query: every pushable member — has a token, notifications on, is not
+  // One query: every pushable member - has a token, notifications on, is not
   // the sender, and has no block with the sender in either direction.
   const membersResult = await db.query(
     `SELECT cm.user_id, u.fcm_token
@@ -116,8 +116,7 @@ export async function sendPushToMembers(
     [chatId, senderId]
   );
 
-  // Built-in stickers travel as a text token ("[sticker:pack/id]") — show
-  // a friendly label on the lock screen instead of the raw token.
+  // stickers are sent as "[sticker:pack/id]", show "Sticker" instead
   const label = STICKER_TOKEN.test(body.trim()) ? 'Sticker' : body;
   // Lock-screen previews shouldn't carry a whole essay
   const preview = label.length > 140 ? `${label.slice(0, 137)}…` : label;
@@ -126,12 +125,12 @@ export async function sendPushToMembers(
     const memberId = Number(member.user_id);
 
     // If we have a live socket server, check whether the recipient
-    // currently has this chat open — if so, no push needed.
+    // currently has this chat open - if so, no push needed.
     if (io) {
       const recipientSockets = await io.in(`user_${memberId}`).fetchSockets();
       // Only a device with the app in the FOREGROUND and this chat on screen
       // sees the message without a push. A backgrounded app keeps its socket
-      // (and its open chat) for a while — it still needs the notification.
+      // (and its open chat) for a while - it still needs the notification.
       const isInsideActiveChat = recipientSockets.some(
         (s: any) =>
           s.data.foreground !== false &&
@@ -151,7 +150,7 @@ export async function sendPushToMembers(
         senderId,
       });
 
-      // A push was handed to THIS member's device → record their receipt.
+      // A push was handed to this member's device -> record their receipt.
       // (It used to stamp the whole message as delivered, for everybody.)
       if (messageId) {
         receipts.emitDelivered(

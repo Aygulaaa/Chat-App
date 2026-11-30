@@ -3,17 +3,17 @@ import type { PoolClient } from "pg";
 import { db } from "../../db";
 
 /**
- * Delivered / read receipts — per message AND per recipient.
+ * Delivered / read receipts - per message and per recipient.
  *
  *  message_receipts(message_id, user_id, delivered_at, read_at)
  *      the truth: what each recipient has received / opened.
  *  chat_members.last_read_message_id
- *      per-member "read up to here" pointer → cheap unread badges.
+ *      per-member "read up to here" pointer -> cheap unread badges.
  *  messages.delivered_at / messages.read_at
- *      aggregates: set once EVERY recipient has the receipt. They drive the
+ *      aggregates: set once every recipient has the receipt. They drive the
  *      sender's ✓✓ and blue ✓✓ (WhatsApp group semantics).
  *
- * Every function below returns the messages whose aggregate JUST flipped, so
+ * Every function below returns the messages whose aggregate just flipped, so
  * callers only notify senders about real changes.
  */
 
@@ -34,7 +34,7 @@ const blockedBetween = (a: string, b: string) => `
   )`;
 
 /**
- * true when the message aliased `m` must never reach member `user` — it was
+ * true when the message aliased `m` must never reach member `user` - it was
  * sent while the two of them had a block (migration 004). Unlike
  * [blockedBetween] this does not change when the block is lifted: messages
  * sent during a block stay undelivered and unread forever, so unblocking
@@ -80,7 +80,7 @@ async function flipDelivered(client: PoolClient, messageIds: number[]) {
 
 /**
  * Marks `read_at` once every recipient WHO SHARES READ RECEIPTS has read it.
- * People who turned receipts off are left out of the requirement — and if
+ * People who turned receipts off are left out of the requirement - and if
  * nobody is left (e.g. a 1-to-1 chat with such a person) the message never
  * turns blue, which is precisely what that privacy setting promises.
  */
@@ -122,7 +122,7 @@ export const receipts = {
   /**
    * `userId`'s device has received messages. Scope with `chatId` (history was
    * fetched), `messageId` (one live message acknowledged) or neither (device
-   * just came online → everything it is a recipient of).
+   * just came online -> everything it is a recipient of).
    */
   async recordDelivered(
     userId: number,
@@ -175,7 +175,7 @@ export const receipts = {
     try {
       await client.query("BEGIN");
 
-      // Only messages past the reader's pointer can be unread → bounded scan.
+      // Only messages past the reader's pointer can be unread -> bounded scan.
       const recorded = await client.query(
         `INSERT INTO message_receipts (message_id, user_id, delivered_at, read_at)
          SELECT m.id, $1, NOW(), NOW()
@@ -218,7 +218,7 @@ export const receipts = {
   },
 
   /**
-   * Who has received / read one message — for "Message Info". Only the sender
+   * Who has received / read one message - for "Message Info". Only the sender
    * may ask. Read times are withheld for members who hide receipts, and
    * entirely if the sender hides theirs (the setting is reciprocal).
    */
@@ -249,7 +249,7 @@ export const receipts = {
     return result.rows;
   },
 
-  // ── Realtime fan-out ──────────────────────────────────────────────────────
+  // Realtime fan-out
 
   /** Tells each sender which of THEIR messages are now delivered to everyone. */
   emitDelivered(io: Server | null | undefined, flipped: FlippedMessage[]) {
@@ -276,7 +276,7 @@ export const receipts = {
    * After `readerId` opened a chat:
    *  • the reader's own devices get `chat_read` (readBy = reader) so every
    *    device clears its unread badge;
-   *  • each sender gets `chat_read` for the messages now read by everyone —
+   *  • each sender gets `chat_read` for the messages now read by everyone -
    *    unless that sender hides read receipts themselves (reciprocity).
    */
   async emitRead(

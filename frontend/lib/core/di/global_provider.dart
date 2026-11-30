@@ -9,7 +9,7 @@ part 'global_provider.g.dart';
 ApiClient apiClient(Ref ref) => ApiClient();
 
 @Riverpod(keepAlive: true)
-// One shared configuration — see the warning on SecureStorageService.instance
+// One shared configuration - see the warning on SecureStorageService.instance
 // before changing any option.
 FlutterSecureStorage flutterSecureStorage(Ref ref) => SecureStorageService.instance;
 

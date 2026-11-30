@@ -114,7 +114,7 @@ class _VideoContentTileState extends State<VideoContentTile> {
               ),
 
               // 2. Centered Frosted Play / Cancel Button
-              // While uploading: a progress strip (bar · bytes · % · cancel)
+              // While uploading: a progress strip (bar, bytes, %, cancel)
               if (widget.isUploading)
                 MediaUploadOverlay(
                   uploadedBytes: widget.message.uploadedBytes,

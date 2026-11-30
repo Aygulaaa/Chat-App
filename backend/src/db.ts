@@ -13,7 +13,7 @@ if (!databaseUrl) {
   process.exit(1);
 }
 
-// NOTE: never log DATABASE_URL itself — it contains the database password and
+// NOTE: never log DATABASE_URL itself - it contains the database password and
 // anything written to stdout ends up in the hosting provider's log storage.
 // Check what port it's using (Port 5432 is Session Pooler, 6543 is Transaction Pooler)
 if (databaseUrl.includes(':5432')) {

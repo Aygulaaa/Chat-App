@@ -51,12 +51,12 @@ class _Job {
 ///
 ///  • **Two lanes.** Text goes out on its own lane, so typing "on my way"
 ///    is never stuck behind a 40 MB video. Files share one lane and upload
-///    ONE AT A TIME, in the order they were picked — full bandwidth for each,
+///    ONE AT A TIME, in the order they were picked - full bandwidth for each,
 ///    and they arrive in order.
 ///  • **App-level, not screen-level.** The queue outlives the chat screen:
 ///    leave the conversation (or open another) and uploads keep going;
 ///    come back and the pending bubbles are still there with live progress.
-///  • Each lane is strictly sequential → messages can never be stored out of
+///  • Each lane is strictly sequential -> messages can never be stored out of
 ///    order, which concurrent requests could not guarantee.
 ///
 /// State = pending messages per chat (waiting, uploading or failed).
@@ -81,7 +81,7 @@ class SendQueue extends Notifier<Map<int, List<Message>>> {
 
   List<Message> pendingFor(int chatId) => state[chatId] ?? const [];
 
-  // ── Public API ───────────────────────────────────────────────────────────
+  // Public API
 
   void enqueueText(Message temp) {
     _put(temp);
@@ -152,7 +152,7 @@ class SendQueue extends Notifier<Map<int, List<Message>>> {
     state = const {};
   }
 
-  // ── Lanes ────────────────────────────────────────────────────────────────
+  // Lanes
 
   Future<void> _drainText() async {
     if (_textBusy) return;
@@ -249,7 +249,7 @@ class SendQueue extends Notifier<Map<int, List<Message>>> {
     );
   }
 
-  // ── State helpers ────────────────────────────────────────────────────────
+  // State helpers
 
   void _put(Message message) {
     final list = [...pendingFor(message.chatId)];

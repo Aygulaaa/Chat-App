@@ -26,7 +26,7 @@ void main() {
     expect(msg, contains("couldn't be saved securely"));
     expect(msg, contains('try again'));
 
-    // …and also if it arrives already flattened into a string
+    // ...and also if it arrives already flattened into a string
     expect(read(Exception(e.toString())), isNot(matches(_jargon)));
   });
 

@@ -12,7 +12,7 @@ export interface AuthInput {
  * Brute-force lockout for the login endpoint.
  *
  * After MAX_FAILED_LOGIN_ATTEMPTS consecutive failed passwords the login is
- * blocked, and the block keeps getting longer (5 min → 10 min → 60 min) on every
+ * blocked, and the block keeps getting longer (5 min -> 10 min -> 60 min) on every
  * further failed attempt while it is active. A successful login clears it.
  */
 export const MAX_FAILED_LOGIN_ATTEMPTS = 3;
@@ -118,7 +118,7 @@ export const authService = {
 
     const lockState = getLoginLock(trimmedUsername);
     if (Date.now() < lockState.lockedUntil) {
-      // Rejected before touching the database — nothing to leak, no counter change.
+      // Rejected before touching the database - nothing to leak, no counter change.
       const retryAfterSeconds = Math.max(
         1,
         Math.ceil((lockState.lockedUntil - Date.now()) / 1000),
@@ -135,7 +135,7 @@ export const authService = {
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      // Wrong password → count it and maybe lock. This is the only path that
+      // Wrong password -> count it and maybe lock. This is the only path that
       // increments the counter; network/db failures never do.
       const state = getLoginLock(trimmedUsername);
       state.failedAttempts += 1;
@@ -159,7 +159,7 @@ export const authService = {
       throw new Error("Invalid username or password");
     }
 
-    // Correct credentials → clear the lockout history for this account.
+    // Correct credentials -> clear the lockout history for this account.
     loginLocks.delete(trimmedUsername);
 
     const cleanDevice = deviceName || "Mobile Device";

@@ -21,7 +21,7 @@ class ApiConfig {
       socketUrl = _cleanUrl(envSocket);
     } else {
       // 2. Otherwise, check platform target
-      // ApiEndpoints already start with /api — appending it here as well
+      // ApiEndpoints already start with /api - appending it here as well
       // produced /api/api/... whenever the .env values were missing.
       final host = await _resolveHost();
       baseUrl = _cleanUrl(host);

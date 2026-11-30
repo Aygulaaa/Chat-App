@@ -52,7 +52,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
   bool get _isConnected => _socket?.connected ?? false;
 
   /// `print` survives into release builds, and several of these lines include
-  /// message payloads — so only ever log in debug mode.
+  /// message payloads - so only ever log in debug mode.
   void _log(String message) {
     if (kDebugMode) debugPrint(message);
   }
@@ -60,11 +60,11 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
   int? _activeChatId;
 
   /// Mirrors the app's lifecycle. Everything that means "the user is looking
-  /// at this chat right now" — suppressing pushes, auto read receipts — is
+  /// at this chat right now" - suppressing pushes, auto read receipts - is
   /// gated on it, because a backgrounded app keeps its socket connected.
   bool _appInForeground = true;
 
-  // ───────────────── CONNECT ─────────────────
+  // CONNECT
 
   @override
   void connect(String token) {
@@ -81,7 +81,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       IO.OptionBuilder()
           .setTransports(['websocket', 'polling'])
           .setAuth({'token': token})
-          // Every login gets its own connection manager — never a cached one
+          // Every login gets its own connection manager - never a cached one
           // that was created for a previous account's token.
           .enableForceNew()
           .disableAutoConnect()
@@ -92,7 +92,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
           .build(),
     );
 
-    // ───────────────── CONNECTED ─────────────────
+    // CONNECTED
 
     _socket?.onConnect((_) async {
       _log('✅ Socket connected: ${_socket?.id}');
@@ -105,14 +105,14 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       _resyncState();
     });
 
-    // ───────────────── RECONNECT ─────────────────
+    // RECONNECT
 
     _socket?.onReconnect((_) async {
       _log('♻️ Socket reconnected');
       _resyncState();
     });
 
-    // ───────────────── ERRORS ─────────────────
+    // ERRORS
 
     _socket?.onConnectError((err) {
       _log('🔴 Connect error: $err');
@@ -131,13 +131,13 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       _connectionCompleter = Completer<void>();
     });
 
-    // ───────────────── SERVER ERRORS ─────────────────
+    // SERVER ERRORS
 
     _socket?.on('error_message', (msg) {
       _log('⚠️ Server error: $msg');
     });
 
-    // ───────────────── ONLINE USERS ─────────────────
+    // ONLINE USERS
 
     _socket?.on('initial_online_users', (data) {
       try {
@@ -149,7 +149,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       }
     });
 
-    // ───────────────── USER STATUS ─────────────────
+    // USER STATUS
 
     _socket?.on('user_status', (data) {
       try {
@@ -162,7 +162,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       }
     });
 
-    // ───────────────── CHAT READ ─────────────────
+    // CHAT READ
 
     _socket?.on('chat_read', (data) {
       try {
@@ -180,7 +180,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
       }
     });
 
-    // ───────────────── INCOMING MESSAGES ─────────────────
+    // INCOMING MESSAGES
 
     _socket?.on('message', (data) async {
       try {
@@ -204,7 +204,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
         _log('🚚 Emitted message_received for message $messageId');
 
         // 👀 2. If the user is LOOKING at this chat, trigger a read receipt.
-        // Backgrounded apps keep receiving socket messages — marking those as
+        // Backgrounded apps keep receiving socket messages - marking those as
         // read would tell the sender they were seen when they were not.
         final chatIdInt = int.tryParse(chatId.toString());
         if (_appInForeground &&
@@ -305,7 +305,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
     _socket?.connect();
   }
 
-  // ───────────────── GROUP / MESSAGE DELETED ─────────────────
+  // GROUP / MESSAGE DELETED
 
   Future<void> _waitUntilConnected() async {
     if (_isConnected) return;
@@ -342,8 +342,8 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
   void setActiveChat(int? chatId) {
     _activeChatId = chatId;
     if (!_isConnected) return;
-    // `active_chat` is what suppresses this chat's pushes — deliberately
-    // separate from `join_chat`, which we re-send for EVERY open chat after a
+    // `active_chat` is what suppresses this chat's pushes - deliberately
+    // separate from `join_chat`, which we re-send for every open chat after a
     // reconnect and which therefore can't mean "this one is on screen".
     _socket?.emit('active_chat', {'chatId': chatId});
     if (chatId != null) _socket?.emit('join_chat', {'chatId': chatId});
@@ -482,7 +482,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
   @override
   Stream<void> onSessionRevoked() => _sessionRevokedController.stream;
 
-  // ───────────────── DISCONNECT ─────────────────
+  // DISCONNECT
 
   @override
   void disconnect() {
@@ -499,7 +499,7 @@ class ChatSocketDatasourceImpl implements ChatSocketDatasource {
     _log('🔌 Socket disconnected');
   }
 
-  // ───────────────── DISPOSE ─────────────────
+  // DISPOSE
 
   void dispose() {
     disconnect();

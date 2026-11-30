@@ -4,7 +4,7 @@ import 'package:my_chat_app/core/theme/theme_ext.dart';
 import 'package:my_chat_app/features/chat/domain/stickers/sticker_catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Recently sent stickers, newest first, kept on this device.
+/// recently sent stickers (newest first), stored in shared prefs
 class RecentStickers {
   RecentStickers._();
 
@@ -30,12 +30,12 @@ class RecentStickers {
         ..insert(0, key);
       await prefs.setStringList(_key, keys.take(_max).toList());
     } catch (_) {
-      // Recents are a convenience — never block sending on them.
+      // not critical, ignore
     }
   }
 }
 
-/// Opens the sticker sheet; resolves to the sticker the user tapped.
+/// returns the picked sticker or null
 Future<Sticker?> showStickerPicker(BuildContext context) async {
   final recent = await RecentStickers.load();
   if (!context.mounted) return null;

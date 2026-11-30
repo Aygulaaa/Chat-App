@@ -57,7 +57,7 @@ class ReplyPreview extends Equatable {
     );
   }
 
-  /// One line describing the quoted content ("Photo", a file name, the text…).
+  /// One line describing the quoted content ("Photo", a file name, the text...).
   String get summary {
     switch (fileType) {
       case MessageType.image:
@@ -128,7 +128,7 @@ class Message extends Equatable {
   /// The temporary id this message had while it was still being sent.
   ///
   /// Kept after the server assigns the real [id] so the list can keep using
-  /// the same widget key — otherwise the bubble is torn down and rebuilt the
+  /// the same widget key - otherwise the bubble is torn down and rebuilt the
   /// moment the send completes (visible flicker, images reload).
   final int? localId;
 
@@ -169,7 +169,7 @@ class Message extends Equatable {
   /// database sequence values.
   bool get isPending => id > 1000000000000;
 
-  /// The built-in sticker this message is, if its text is a sticker token.
+  /// non-null if this message is a sticker
   Sticker? get sticker =>
       fileType == MessageType.text ? StickerCatalog.fromText(text) : null;
 

@@ -8,7 +8,7 @@ class FullscreenImageViewer extends StatefulWidget {
   final String? title;
 
   /// Shows the "save to Photos" button. Off for anything that isn't the
-  /// viewer's own picture — someone else's profile photo is theirs to keep.
+  /// viewer's own picture - someone else's profile photo is theirs to keep.
   final bool canDownload;
 
   const FullscreenImageViewer({

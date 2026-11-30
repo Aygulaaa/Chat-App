@@ -80,7 +80,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     if (_saving || !_dirty) return;
     FocusScope.of(context).unfocus();
 
-    // Same rules the server enforces → instant feedback, no round trip
+    // Same rules the server enforces -> instant feedback, no round trip
     final username = _username.text.trim();
     if (username.length < 3 || username.length > 30) {
       HapticFeedback.heavyImpact();

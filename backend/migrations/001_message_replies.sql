@@ -2,14 +2,14 @@
 -- 001_message_replies.sql                                           REQUIRED
 -- Adds "reply to a specific message".
 --
--- HOW TO RUN: Supabase Dashboard → SQL Editor → paste this whole file → Run.
--- Run it BEFORE deploying the new backend. It is safe to run while the OLD
+-- HOW TO RUN: Supabase Dashboard -> SQL Editor -> paste this whole file -> Run.
+-- Run it before deploying the new backend. It is safe to run while the OLD
 -- backend is live (it only adds a nullable column the old code ignores), and
 -- safe to run more than once.
 -- =============================================================================
 
 -- 1. The column.
---    reply_to_id points at another row of the SAME table (the quoted message).
+--    reply_to_id points at another row of the same table (the quoted message).
 --    Its type is copied from messages.id, so this works whether your id is
 --    INTEGER (serial) or BIGINT (bigserial / identity).
 --
@@ -45,13 +45,13 @@ END $$;
 -- 2. Index for the foreign key.
 --    Every time a message is deleted Postgres must find the rows that reference
 --    it (to SET NULL them). Without this index that is a full scan of the
---    messages table on EVERY delete. Partial (WHERE … IS NOT NULL) keeps it
+--    messages table on every delete. Partial (WHERE ... IS NOT NULL) keeps it
 --    tiny, because most messages are not replies.
 CREATE INDEX IF NOT EXISTS idx_messages_reply_to_id
   ON public.messages (reply_to_id)
   WHERE reply_to_id IS NOT NULL;
 
--- 3. Verify — should return one row: reply_to_id | integer-or-bigint | YES
+-- 3. Verify - should return one row: reply_to_id | integer-or-bigint | YES
 SELECT column_name, data_type, is_nullable
   FROM information_schema.columns
  WHERE table_schema = 'public'

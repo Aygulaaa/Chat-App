@@ -3,7 +3,7 @@ import { userController } from './user.controller';
 import { auth } from "../../middleware/auth.middleware";
 import multer from 'multer';
 
-// Without limits multer buffers an upload of ANY size into RAM
+// Without limits multer buffers an upload of any size into RAM
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },

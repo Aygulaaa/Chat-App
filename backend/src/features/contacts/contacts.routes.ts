@@ -7,7 +7,7 @@ const router = Router();
 
 router.use(auth);
 
-// 'abc' → NaN → a raw Postgres error without this
+// 'abc' -> NaN -> a raw Postgres error without this
 const validateContactId = validateNumericParams('contactId');
 
 router.get('/', contactsController.getContacts);

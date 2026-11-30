@@ -8,7 +8,7 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024, files: 1 }, // 50MB max
 });
 
-// Avatars are buffered in RAM too — no reason to accept 50MB for one
+// Avatars are buffered in RAM too - no reason to accept 50MB for one
 const avatarUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },

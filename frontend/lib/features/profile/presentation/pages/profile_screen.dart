@@ -25,8 +25,8 @@ import 'package:my_chat_app/features/settings/presentation/providers/settings_pr
 import 'package:my_chat_app/features/settings/presentation/widgets/settings_section.dart';
 import 'package:my_chat_app/features/settings/presentation/widgets/settings_tile.dart';
 
-/// `user == null` → my own profile (a bottom-nav tab).
-/// `user != null` → somebody else's profile (pushed full-screen).
+/// `user == null` -> my own profile (a bottom-nav tab).
+/// `user != null` -> somebody else's profile (pushed full-screen).
 class ProfileScreen extends ConsumerWidget {
   final UserEntity? user;
   const ProfileScreen({super.key, this.user});
@@ -61,7 +61,7 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-// ── My profile ───────────────────────────────────────────────────────────────
+// My profile
 
 class _MyProfile extends ConsumerStatefulWidget {
   final UserEntity user;
@@ -139,7 +139,7 @@ class _MyProfileState extends ConsumerState<_MyProfile> {
       ),
       onChangePhoto: _changePhoto,
       uploadingPhoto: _uploadingPhoto,
-      // My own picture — mine to save. Nobody else's is.
+      // My own picture - mine to save. Nobody else's is.
       allowPhotoDownload: true,
       onRefresh: () => ref.read(userProfileProvider.notifier).fetchProfile(),
       // Room for the floating nav bar
@@ -178,7 +178,7 @@ class _MyProfileState extends ConsumerState<_MyProfile> {
   }
 }
 
-// ── Someone else's profile ───────────────────────────────────────────────────
+// Someone else's profile
 
 class _OtherProfile extends ConsumerStatefulWidget {
   final UserEntity user;
@@ -360,7 +360,7 @@ class _OtherProfileState extends ConsumerState<_OtherProfile> {
   }
 }
 
-// ── Shared pieces ────────────────────────────────────────────────────────────
+// Shared pieces
 
 /// Username, plus bio and birthday on other people's profiles (mine only
 /// shows the username). Value on top, small label beneath; long-press copies

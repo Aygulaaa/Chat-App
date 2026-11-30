@@ -19,7 +19,7 @@ import 'package:my_chat_app/features/settings/presentation/widgets/settings_sect
 import 'package:my_chat_app/features/settings/presentation/widgets/settings_tile.dart';
 
 /// A group's page. Same layout as a person's profile: the photo on top,
-/// then plain scrolling sections — actions, members, and (for the creator)
+/// then plain scrolling sections - actions, members, and (for the creator)
 /// deleting the group.
 class GroupProfileScreen extends ConsumerStatefulWidget {
   final int chatId;

@@ -59,7 +59,7 @@ const messageColumns = (viewerParam: string) => `
 /**
  * true when message `alias` was sent while `viewerParam` and its sender had a
  * block between them. That is recorded on the message itself (`hidden_from`),
- * so it stays hidden from that person after an unblock — see migration 004.
+ * so it stays hidden from that person after an unblock - see migration 004.
  */
 export const hiddenFrom = (alias: string, viewerParam: string) =>
   `${viewerParam}::bigint = ANY(${alias}.hidden_from)`;
@@ -80,7 +80,7 @@ const blockedMembersOf = (chatParam: string, senderParam: string) => `
 
 /**
  * Joins the quoted message. The quote is withheld when the viewer and the
- * quoted message's author have a block between them — otherwise a reply in a
+ * quoted message's author have a block between them - otherwise a reply in a
  * group would leak text the viewer is not supposed to see.
  */
 const replyJoins = (viewerParam: string) => `
@@ -349,7 +349,7 @@ export const chatRepository = {
   },
 
   /**
-   * `replyToId` is only honoured when it points at a message in the SAME chat;
+   * `replyToId` is only honoured when it points at a message in the same chat;
    * anything else is stored as NULL so a client can't quote foreign chats.
    */
   async sendMessage(chatId: number, senderId: number, text: string, replyToId?: number | null) {
@@ -647,9 +647,9 @@ export const chatRepository = {
 
   /**
    * "Delete" from the chat list.
-   *  - private chat  → removed for both participants
-   *  - group, creator → whole group removed
-   *  - group, member  → the requester just leaves
+   *  - private chat  -> removed for both participants
+   *  - group, creator -> whole group removed
+   *  - group, member  -> the requester just leaves
    * Returns who must be told the chat is gone.
    */
   async deleteChat(chatId: number, requesterId: number): Promise<{ notifyUserIds: number[] }> {
@@ -693,7 +693,7 @@ export const chatRepository = {
    * Telegram-style). Tapping the emoji that is already there removes it.
    *
    * Returns the message's full reaction list plus the members who may be told
-   * about it — or `null` when the user may not touch that message at all
+   * about it - or `null` when the user may not touch that message at all
    * (not a member, or it was hidden from them by a block).
    */
   async setReaction(messageId: number, userId: number, emoji: string) {

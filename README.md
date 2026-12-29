@@ -12,10 +12,6 @@ A real-time chat app for Android and iOS, built with Flutter and Node.js.
 
 </div>
 
-<<<<<<< HEAD
-## Screenshots
-=======
----
 
 ## 👀 At a glance
 
@@ -62,7 +58,6 @@ Stickers work like any other message: reply to them, react to them and see read 
 ---
 
 ## 📱 Screenshots
->>>>>>> cd7b78c04169d488fe550f4222baf307021b400a
 
 <div align="center">
 
